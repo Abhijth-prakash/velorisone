@@ -1,0 +1,176 @@
+const $ = s => document.querySelector(s)
+const all = s => [...document.querySelectorAll(s)]
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const small = matchMedia('(max-width:740px)')
+const header = $('header'), menu = $('#menu')
+const chapters = all('article')
+const sections = all('main section, footer')
+const links = all('#nav a')
+const layers = all('.layer')
+const clamp = x => Math.max(0, Math.min(1, x))
+function toggle(open) {
+  menu.setAttribute('aria-expanded', open)
+  menu.firstChild.textContent = open ? 'Close ' : 'Menu '
+}
+menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) toggle(false)
+})
+header.addEventListener('focusout',e => { if (!header.contains(e.relatedTarget)) toggle(false) })
+header.onfocusin = () => header.classList.remove('away')
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggle(false)
+    menu.focus()
+  }
+})
+small.onchange = () => toggle(false)
+
+// Pointer and native scrolling share one frame budget.
+let last = scrollY, targetX=0, targetY=0, x=0, y=0, frame=0
+const seen = new Set(sections)
+const observer = new IntersectionObserver(entries=>{
+  for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)
+  request()
+},{rootMargin:'120px'})
+sections.forEach(s=>observer.observe(s))
+function request(){if(!frame)frame=requestAnimationFrame(render)}
+const home=$('#home'), story=$('#story'), dusk=$('.dusk')
+home.onpointermove = e => {
+  if(e.pointerType!=='mouse' || innerWidth<1001 || reduce.matches) return
+  targetX=(e.clientX/innerWidth-.5)*24
+  targetY=(e.clientY/innerHeight-.5)*18
+  request()
+}
+home.onpointerleave=()=>{targetX=targetY=0;request()}
+const colors=[[245,245,242],[255,255,255],[245,245,242],[255,255,255]]
+function render(){
+  frame=0
+  const height=innerHeight, top=scrollY
+  const bounds=sections.map(s=>s.getBoundingClientRect())
+  const rects=chapters.map(s=>s.getBoundingClientRect())
+  const active=bounds[4].bottom<=height+2?4:bounds.findLastIndex(r=>r.top<height*.4)
+  const still=reduce.matches
+  const away=top>last && top>120 && !header.matches(':focus-within') && menu.getAttribute('aria-expanded')==='false'
+  if(top!==last)header.classList.toggle('away',away)
+  header.classList.toggle('scrolled',top>10)
+  last=top
+  links.forEach((a,i)=>{
+    if(active===i)a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  })
+  x+=(targetX-x)*.1
+  y+=(targetY-y)*.1
+  if(seen.has(home)){
+    const travel=still?0:clamp(top/bounds[0].height)
+    const amount=travel*(small.matches?36:90)
+    for(const layer of layers){
+      const z=+layer.dataset.z
+      layer.style.setProperty('--x',x*z+'px')
+      layer.style.setProperty('--y',(y*z+amount*(.55-z))+'px')
+    }
+  }
+  if(seen.has(story)){
+    // Each photograph enters as its matching chapter reaches the focal line.
+    const amounts=rects.map(r=>{
+      const t=(height*.5-r.top)/Math.min(height*.56,r.height*.8)
+      return still?Number(t>0):clamp(t+.5)
+    })
+    story.classList.toggle('finished',amounts[3]===1)
+    let paper=colors[0]
+    amounts.slice(1).forEach((v,i)=>{paper=paper.map((n,j)=>Math.round(n+(colors[i+1][j]-n)*v))})
+    story.style.setProperty('--paper','rgb('+paper.join(',')+')')
+    story.style.setProperty('--arch',50*(1-amounts[1])+'%')
+    story.style.setProperty('--milk',100*(1-amounts[1])+'%')
+    story.style.setProperty('--drop',72*amounts[2]+'%')
+    story.style.setProperty('--reveal',amounts[3])
+    story.style.setProperty('--lift',still?'0%':(1-amounts[3])*18+'%')
+    story.style.setProperty('--tilt',still?'0deg':(1-amounts[3])*15+'deg')
+    chapters.forEach((chapter,i)=>{
+      const progress=clamp((height-rects[i].top)/height)
+      chapter.style.setProperty('--drift',still?'0px':(progress-.5)*-34+'px')
+      chapter.style.setProperty('--veil',still?'0%':(1-progress)*25+'%')
+    })
+  }
+  if(!still&&seen.has($('footer')))dusk.style.setProperty('--set',(1-clamp(bounds[4].top/height))*13+'%')
+  if(Math.abs(targetX-x)+Math.abs(targetY-y)>.15)request()
+}
+addEventListener('scroll',request,{passive:true})
+addEventListener('resize',()=>{request()})
+reduce.addEventListener('change',request)
+request()
+
+// Keep the current photograph until its replacement has decoded.
+function gallery(container,urls,initial,labels) {
+  let current=initial, desired=initial
+  const images=urls.map((src,i)=>{
+    const img=i===initial?container.querySelector('img'):new Image()
+    if(i!==initial){img.src='assets/'+src;container.append(img)}
+    img.alt=labels[i]
+    img.setAttribute('aria-hidden',i!==initial)
+    return img
+  })
+  return async next=>{
+    desired=next
+    await images[next].decode().catch(()=>{})
+    if(next!==desired || next===current)return
+    const dir=next>current?1:-1
+    images[current].style.setProperty('--from',(-dir*9)+'%')
+    images[next].style.setProperty('--from',(dir*9)+'%')
+    images[current].classList.remove('selected')
+    images[current].setAttribute('aria-hidden',true)
+    images[next].classList.add('selected')
+    images[next].setAttribute('aria-hidden',false)
+    current=next
+  }
+}
+const sizes=all('.sizes button')
+const products=sizes.map(btn=>btn.textContent)
+const showPack=gallery($('.photos'),products.map(p=>parseInt(p)+'.jpg'),2,products.map(p=>'Veloris One '+p))
+let selected=2
+sizes.forEach((btn,i)=>btn.onclick=()=>{
+  selected=i
+  request()
+  showPack(i)
+  sizes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  $('.volume').textContent=parseInt(products[i])
+  $('.weight').textContent=products[i]+'   /   Net weight '+btn.dataset.weight+' g'
+})
+$('.enquiry').onclick=()=>{
+  const size=products[selected]
+  $('#email').firstChild.textContent='Enquire about '+size+' '
+  $('#email').href='mailto:Velorisone1@gmail.com?subject='+encodeURIComponent('Veloris One — '+size+' virgin coconut oil')
+}
+const dialog=$('dialog')
+$('.stage').onclick=()=>{
+  $('dialog img').src='assets/'+parseInt(products[selected])+'.jpg'
+  $('dialog img').alt='Veloris One '+products[selected]
+  dialog.showModal()
+}
+dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
+
+const uses=all('.activities button')
+const lines=[
+  'A warm pan, fresh curry leaves and a spoonful of coconut oil.',
+  'A delicate coconut aroma for golden loaves and crisp granola.',
+  'A few drops for a quiet moment after a shower.',
+  'A pre-wash ritual, from the mid-lengths to the ends.',
+  'A quiet pause for touch and connection at the end of the day.'
+]
+const showScene=gallery($('.editorial'),uses.map((_,i)=>'velo-0'+(i+1)+'.webp'),0,uses.map(b=>b.textContent+' with Veloris One'))
+let activity=0
+function choose(n){
+  activity=(n+uses.length)%uses.length
+  showScene(activity)
+  uses.forEach((btn,i)=>btn.setAttribute('aria-pressed',activity===i))
+  $('.caption b').textContent=uses[activity].textContent
+  $('.caption p').textContent=lines[activity]
+  $('.arrows span').textContent='0'+(activity+1)+' / 05'
+}
+uses.forEach((btn,i)=>btn.onclick=()=>choose(i))
+all('.arrows button').forEach((btn,i)=>btn.onclick=()=>choose(activity+(i?1:-1)))
+let startX
+$('.editorial').onpointerdown=e=>{startX=e.clientX}
+$('.editorial').onpointerup=e=>{
+  if(Math.abs(e.clientX-startX)>44)choose(activity+(startX>e.clientX?1:-1))
+}
