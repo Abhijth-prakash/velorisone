@@ -5,7 +5,8 @@ const small = matchMedia('(max-width:740px)')
 const header = $('header'), menu = $('#menu')
 const chapters = all('article')
 const sections = all('main section, footer')
-const links = all('#nav a')
+const links = all('#nav a:not(.mobile-contact), .nav-cta')
+const mobileContact = $('.mobile-contact')
 const layers = all('.layer')
 const clamp = x => Math.max(0, Math.min(1, x))
 function toggle(open) {
@@ -17,7 +18,6 @@ document.addEventListener('click', e => {
   if (!menu.contains(e.target)) toggle(false)
 })
 header.addEventListener('focusout',e => { if (!header.contains(e.relatedTarget)) toggle(false) })
-header.onfocusin = () => header.classList.remove('away')
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     toggle(false)
@@ -51,14 +51,16 @@ function render(){
   const rects=chapters.map(s=>s.getBoundingClientRect())
   const active=bounds[4].bottom<=height+2?4:bounds.findLastIndex(r=>r.top<height*.4)
   const still=reduce.matches
-  const away=top>last && top>120 && !header.matches(':focus-within') && menu.getAttribute('aria-expanded')==='false'
-  if(top!==last)header.classList.toggle('away',away)
-  header.classList.toggle('scrolled',top>10)
+  header.classList.toggle('scrolled',top>16)
   last=top
   links.forEach((a,i)=>{
     if(active===i)a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
   })
+  if(mobileContact){
+    if(active===4)mobileContact.setAttribute('aria-current','location')
+    else mobileContact.removeAttribute('aria-current')
+  }
   x+=(targetX-x)*.1
   y+=(targetY-y)*.1
   if(seen.has(home)){
@@ -71,25 +73,26 @@ function render(){
     }
   }
   if(seen.has(story)){
-    // Each photograph enters as its matching chapter reaches the focal line.
+    // Each photograph enters smoothly with organic easing as its chapter reaches the focal line.
+    const smooth = v => v * v * (3 - 2 * v)
     const amounts=rects.map(r=>{
-      const t=(height*.5-r.top)/Math.min(height*.56,r.height*.8)
-      return still?Number(t>0):clamp(t+.5)
+      const t=(height*.5-r.top)/Math.min(height*.58,r.height*.82)
+      return still?Number(t>0):smooth(clamp(t+.5))
     })
-    story.classList.toggle('finished',amounts[3]===1)
+    story.classList.toggle('finished',amounts[3]>.9)
     let paper=colors[0]
     amounts.slice(1).forEach((v,i)=>{paper=paper.map((n,j)=>Math.round(n+(colors[i+1][j]-n)*v))})
     story.style.setProperty('--paper','rgb('+paper.join(',')+')')
-    story.style.setProperty('--arch',50*(1-amounts[1])+'%')
+    story.style.setProperty('--arch',3.2+(50-3.2)*(1-amounts[1])+'%')
     story.style.setProperty('--milk',100*(1-amounts[1])+'%')
     story.style.setProperty('--drop',72*amounts[2]+'%')
     story.style.setProperty('--reveal',amounts[3])
-    story.style.setProperty('--lift',still?'0%':(1-amounts[3])*18+'%')
-    story.style.setProperty('--tilt',still?'0deg':(1-amounts[3])*15+'deg')
+    story.style.setProperty('--lift',still?'0%':(1-amounts[3])*14+'%')
+    story.style.setProperty('--tilt',still?'0deg':(1-amounts[3])*10+'deg')
     chapters.forEach((chapter,i)=>{
-      const progress=clamp((height-rects[i].top)/height)
-      chapter.style.setProperty('--drift',still?'0px':(progress-.5)*-34+'px')
-      chapter.style.setProperty('--veil',still?'0%':(1-progress)*25+'%')
+      const progress=smooth(clamp((height-rects[i].top)/height))
+      chapter.style.setProperty('--drift',still?'0px':(progress-.5)*-24+'px')
+      chapter.style.setProperty('--veil',still?'0%':(1-progress)*18+'%')
     })
   }
   if(!still&&seen.has($('footer')))dusk.style.setProperty('--set',(1-clamp(bounds[4].top/height))*13+'%')
