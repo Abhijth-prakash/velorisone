@@ -2,6 +2,7 @@ const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const small = matchMedia('(max-width:740px)')
+const compact = matchMedia('(max-width:768px)')
 const header = $('header'), menu = $('#menu')
 const chapters = all('article')
 const sections = all('main section, footer')
@@ -52,6 +53,11 @@ function render(){
   const active=bounds[4].bottom<=height+2?4:bounds.findLastIndex(r=>r.top<height*.4)
   const still=reduce.matches
   header.classList.toggle('scrolled',top>16)
+  if(!compact.matches || top<80 || top<last || menu.getAttribute('aria-expanded')==='true'){
+    header.classList.remove('reading')
+  }else if(top>last){
+    header.classList.add('reading')
+  }
   last=top
   links.forEach((a,i)=>{
     if(active===i)a.setAttribute('aria-current','location')
@@ -79,16 +85,13 @@ function render(){
       const t=(height*.5-r.top)/Math.min(height*.58,r.height*.82)
       return still?Number(t>0):smooth(clamp(t+.5))
     })
-    story.classList.toggle('finished',amounts[3]>.9)
+    story.style.setProperty('--bottle',amounts[3])
     let paper=colors[0]
     amounts.slice(1).forEach((v,i)=>{paper=paper.map((n,j)=>Math.round(n+(colors[i+1][j]-n)*v))})
     story.style.setProperty('--paper','rgb('+paper.join(',')+')')
     story.style.setProperty('--arch',3.2+(50-3.2)*(1-amounts[1])+'%')
     story.style.setProperty('--milk',100*(1-amounts[1])+'%')
     story.style.setProperty('--drop',72*amounts[2]+'%')
-    story.style.setProperty('--reveal',amounts[3])
-    story.style.setProperty('--lift',still?'0%':(1-amounts[3])*14+'%')
-    story.style.setProperty('--tilt',still?'0deg':(1-amounts[3])*10+'deg')
     chapters.forEach((chapter,i)=>{
       const progress=smooth(clamp((height-rects[i].top)/height))
       chapter.style.setProperty('--drift',still?'0px':(progress-.5)*-24+'px')
