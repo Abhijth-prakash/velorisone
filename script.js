@@ -38,8 +38,8 @@ function request(){if(!frame)frame=requestAnimationFrame(render)}
 const home=$('#home'), story=$('#story'), dusk=$('.dusk')
 home.onpointermove = e => {
   if(e.pointerType!=='mouse' || innerWidth<1001 || reduce.matches) return
-  targetX=(e.clientX/innerWidth-.5)*24
-  targetY=(e.clientY/innerHeight-.5)*18
+  targetX=(e.clientX/innerWidth-.5)*14
+  targetY=(e.clientY/innerHeight-.5)*10
   request()
 }
 home.onpointerleave=()=>{targetX=targetY=0;request()}
@@ -63,7 +63,7 @@ function render(){
   y+=(targetY-y)*.1
   if(seen.has(home)){
     const travel=still?0:clamp(top/bounds[0].height)
-    const amount=travel*(small.matches?36:90)
+    const amount=travel*(small.matches?22:48)
     for(const layer of layers){
       const z=+layer.dataset.z
       layer.style.setProperty('--x',x*z+'px')
