@@ -6,8 +6,12 @@ const compact = matchMedia('(max-width:768px)')
 const header = $('header'), menu = $('#menu')
 const chapters = all('article')
 const sections = all('main section, footer')
-const links = all('#nav a:not(.mobile-contact), .nav-cta')
-const mobileContact = $('.mobile-contact')
+const teamsLink = $('#teams-link')
+if ($('#teams')) {
+  teamsLink.href = '#teams'
+  teamsLink.removeAttribute('aria-disabled')
+}
+const links = all('#nav a[href], .nav-cta')
 const layers = all('.layer')
 const clamp = x => Math.max(0, Math.min(1, x))
 function toggle(open) {
@@ -50,7 +54,7 @@ function render(){
   const height=innerHeight, top=scrollY
   const bounds=sections.map(s=>s.getBoundingClientRect())
   const rects=chapters.map(s=>s.getBoundingClientRect())
-  const active=bounds[4].bottom<=height+2?4:bounds.findLastIndex(r=>r.top<height*.4)
+  const active=bounds.at(-1).bottom<=height+2?sections.length-1:bounds.findLastIndex(r=>r.top<height*.4)
   const still=reduce.matches
   header.classList.toggle('scrolled',top>16)
   if(!compact.matches || top<80 || top<last || menu.getAttribute('aria-expanded')==='true'){
@@ -59,14 +63,10 @@ function render(){
     header.classList.add('reading')
   }
   last=top
-  links.forEach((a,i)=>{
-    if(active===i)a.setAttribute('aria-current','location')
-    else a.removeAttribute('aria-current')
+  links.forEach(link=>{
+    if(link.hash==='#'+sections[active]?.id)link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
   })
-  if(mobileContact){
-    if(active===4)mobileContact.setAttribute('aria-current','location')
-    else mobileContact.removeAttribute('aria-current')
-  }
   x+=(targetX-x)*.1
   y+=(targetY-y)*.1
   if(seen.has(home)){
@@ -98,7 +98,7 @@ function render(){
       chapter.style.setProperty('--veil',still?'0%':(1-progress)*18+'%')
     })
   }
-  if(!still&&seen.has($('footer')))dusk.style.setProperty('--set',(1-clamp(bounds[4].top/height))*13+'%')
+  if(!still&&seen.has($('footer')))dusk.style.setProperty('--set',(1-clamp(bounds.at(-1).top/height))*13+'%')
   if(Math.abs(targetX-x)+Math.abs(targetY-y)>.15)request()
 }
 addEventListener('scroll',request,{passive:true})
@@ -107,7 +107,7 @@ reduce.addEventListener('change',request)
 request()
 
 // Keep the current photograph until its replacement has decoded.
-function gallery(container,urls,initial,labels) {
+function gallery(container,urls,initial,labels,onSelect) {
   let current=initial, desired=initial
   const images=urls.map((src,i)=>{
     const img=i===initial?container.querySelector('img'):new Image()
@@ -116,10 +116,12 @@ function gallery(container,urls,initial,labels) {
     img.setAttribute('aria-hidden',i!==initial)
     return img
   })
+  // Warm up the four packshots, leaving lifestyle photos on their existing path.
+  if(onSelect)images.forEach(img=>img.decode().catch(()=>{}))
   return async next=>{
     desired=next
     await images[next].decode().catch(()=>{})
-    if(next!==desired || next===current)return
+    if(next!==desired || next===current || !images[next].naturalWidth)return
     const dir=next>current?1:-1
     images[current].style.setProperty('--from',(-dir*9)+'%')
     images[next].style.setProperty('--from',(dir*9)+'%')
@@ -128,19 +130,32 @@ function gallery(container,urls,initial,labels) {
     images[next].classList.add('selected')
     images[next].setAttribute('aria-hidden',false)
     current=next
+    onSelect?.(next)
   }
 }
 const sizes=all('.sizes button')
 const products=sizes.map(btn=>btn.textContent)
-const showPack=gallery($('.photos'),products.map(p=>parseInt(p)+'.jpg'),2,products.map(p=>'Veloris One '+p))
 let selected=2
-sizes.forEach((btn,i)=>btn.onclick=()=>{
+const volume=$('.volume')
+const showPack=gallery($('.photos'),products.map(p=>parseInt(p)+'.jpg'),selected,products.map(p=>'Veloris One '+p),i=>{
   selected=i
-  request()
-  showPack(i)
-  sizes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-  $('.volume').textContent=parseInt(products[i])
-  $('.weight').textContent=products[i]+'   /   Net weight '+btn.dataset.weight+' g'
+  sizes.forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))
+  volume.textContent=parseInt(products[i])
+  if(!reduce.matches)volume.animate([{opacity:.3},{opacity:1}],{duration:250,easing:'ease-out'})
+  $('.weight').textContent=products[i]+'   /   Net weight '+sizes[i].dataset.weight+' g'
+})
+sizes.forEach((btn,i)=>{
+  btn.onclick=()=>showPack(i)
+  btn.onpointerenter=e=>{
+    if(e.pointerType==='mouse' && !small.matches)showPack(i)
+  }
+  btn.onkeydown=e=>{
+    const next={ArrowLeft:(i+sizes.length-1)%sizes.length,ArrowRight:(i+1)%sizes.length,Home:0,End:sizes.length-1}[e.key]
+    if(next===undefined)return
+    e.preventDefault()
+    sizes[next].focus({preventScroll:true})
+    showPack(next)
+  }
 })
 $('.enquiry').onclick=()=>{
   const size=products[selected]
