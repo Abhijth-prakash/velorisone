@@ -206,17 +206,19 @@ dialog img{width:min(92svh,98vw)}
 dialog button{position:absolute;right:5px;top:5px;width:50px;height:50px;font-size:30px}
 /* Everyday rituals */
 #uses{padding:8vw var(--pad)}
-.lifestyle{grid-template-columns:42% 58%;grid-template-rows:auto 1fr auto auto}
+.lifestyle{grid-template-columns:42% 58%;grid-template-rows:auto 1fr auto}
 .heading h2{font-size:6.9vw}
-.editorial{position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(20px,2vw,28px);box-shadow:0 12px 32px rgba(23,23,23,.07);grid-row:1/5;grid-column:2;align-self:center}
-.editorial img{object-fit:cover;border-radius:inherit;transform:scale(1.08);transition:opacity .65s,transform 1s}
-.activities{counter-reset:item;margin-top:3vw;align-self:center}
-.activities button{display:flex;align-items:center;gap:1em;width:100%;font:650 2.6vw/1.36 var(--display);letter-spacing:-.014em;color:var(--muted);counter-increment:item;transition:color .3s}
-.activities button:before{content:"0" counter(item);font:600 .8rem Manrope;letter-spacing:.04em}
-.activities button[aria-pressed=true],.activities button:hover{color:var(--ink)}
-.activities button[aria-pressed=true]:after{content:"";width:2.4em;height:2px;background:var(--lime)}
-.caption{margin-top:2vw;padding-right:4vw;min-height:3.2em}
-.caption b{display:none}
+.editorial{position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(20px,2vw,28px);box-shadow:0 12px 32px rgba(23,23,23,.07);grid-row:1/4;grid-column:2;align-self:center}
+.editorial img{object-fit:cover;border-radius:inherit;transform:none;transition:opacity .36s ease}
+.activities{--title:2.6vw;counter-reset:item;margin-top:3vw;align-self:center}
+.activities button{display:flex;align-items:center;gap:1em;width:100%;font:650 var(--title)/1.36 var(--display);letter-spacing:-.014em;color:var(--muted);counter-increment:item;transition:color .3s}
+.activities button:before{flex:none;width:1.2rem;content:"0" counter(item);font:600 .8rem Manrope;letter-spacing:.04em}
+.activities button[aria-expanded=true]{color:var(--ink)}
+.activities button[aria-expanded=true]:after{content:"";width:2.4em;height:2px;background:var(--lime)}
+.activities>div{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .24s}
+.activities button[aria-expanded=true]+div{grid-template-rows:1fr;opacity:1}
+.activities p{min-height:0;overflow:hidden;margin-left:calc(1.2rem + var(--title));padding-right:2vw;font-size:clamp(15px,1.15vw,22px);line-height:1.5;text-wrap:pretty}
+.activities p:after{content:"";display:block;height:.7em}
 .arrows{gap:1.2em;font-weight:700;font-size:.9em;margin-top:1.5em}
 .arrows button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid;transition:.25s}
 .arrows button:hover{background:var(--lime)}
@@ -236,7 +238,8 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   .description h2{font-size:5.5vw}
   .choices{margin-top:3vw}
   #uses,.horizon{padding-block:8vw}
-  .activities button{font-size:3vw;min-height:44px}
+  .activities{--title:3vw}
+  .activities button{min-height:44px}
   .editorial{height:auto;aspect-ratio:1}
 }
 @media(min-width:741px) and (max-width:1000px){
@@ -257,7 +260,7 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   .sizes button{width:8vw}
   .gallery{grid-template-columns:41% 59%}
   .lifestyle{grid-template-columns:45% 55%}
-  .activities button{font-size:3.5vw}
+  .activities{--title:3.5vw}
   .foot{font-size:14px}
 }
 @media(max-width:740px){
@@ -318,11 +321,7 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   .sizes button{width:20vw;font-size:14px}
   .weight{text-align:center;margin:1em 0 1.2em}
   .choices .cta{margin:auto}
-  .activities{display:none}
   .editorial{width:100%;height:auto;aspect-ratio:1;grid-area:auto;margin:clamp(18px,5vw,28px) 0 18px;touch-action:pan-y}
-  .caption b{display:block;font:700 clamp(26px,7.5vw,40px)/1.15 var(--display);letter-spacing:-.014em}
-  .caption{min-height:calc(9vw + 4.2em);padding:0}
-  .caption p{margin-top:.45em;line-height:1.5;text-wrap:pretty}
   .arrows{justify-content:space-between;margin-top:.85em}
   .horizon{height:clamp(390px,107vw,530px);padding-block:clamp(34px,10vw,60px)}
   .closing h2{font-size:clamp(50px,14vw,80px);line-height:.92}
@@ -362,7 +361,7 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
 @media(max-width:740px){
   .cue{display:none}
   .eyebrow{letter-spacing:.11em}
-  .activities{display:none}
+  .activities{--title:clamp(24px,7vw,32px);width:100%;margin-top:0}
 }
 @media(max-width:740px){
   #products{padding-top:5vw;background:var(--white)}

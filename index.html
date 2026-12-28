@@ -132,13 +132,17 @@
 <div class="heading"><div class="eyebrow">Everyday rituals</div><h2 id="ritual">One oil, <br>many uses.</h2></div>
 <div class="editorial"><img class="selected" src="assets/velo-01.webp" alt="Cooking with Veloris One"></div>
 <div class="activities" role="group" aria-label="Explore uses">
-<button aria-pressed="true">Cooking</button>
-<button aria-pressed="false">Baking</button>
-<button aria-pressed="false">Skincare</button>
-<button aria-pressed="false">Haircare</button>
-<button aria-pressed="false">Daily care</button>
+<button aria-expanded="true" aria-controls="use-1">Cooking</button>
+<div id="use-1" aria-hidden="false"><p>A warm pan, fresh curry leaves and a spoonful of coconut oil.</p></div>
+<button aria-expanded="false" aria-controls="use-2">Baking</button>
+<div id="use-2" aria-hidden="true"><p>A delicate coconut aroma for golden loaves and crisp granola.</p></div>
+<button aria-expanded="false" aria-controls="use-3">Skincare</button>
+<div id="use-3" aria-hidden="true"><p>A few drops for a quiet moment after a shower.</p></div>
+<button aria-expanded="false" aria-controls="use-4">Haircare</button>
+<div id="use-4" aria-hidden="true"><p>A pre-wash ritual, from the mid-lengths to the ends.</p></div>
+<button aria-expanded="false" aria-controls="use-5">Daily care</button>
+<div id="use-5" aria-hidden="true"><p>A quiet pause for touch and connection at the end of the day.</p></div>
 </div>
-<div class="caption" aria-live="polite"><b>Cooking</b><p>A warm pan, fresh curry leaves and a spoonful of coconut oil.</p></div>
 <div class="arrows"><button aria-label="Previous use"><svg><use href="#arrow"/></svg></button><span>01 / 05</span><button aria-label="Next use"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </section>

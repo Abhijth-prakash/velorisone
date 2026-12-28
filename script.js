@@ -178,24 +178,25 @@ $('.stage').onclick=()=>{
 dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
 
 const uses=all('.activities button')
-const lines=[
-  'A warm pan, fresh curry leaves and a spoonful of coconut oil.',
-  'A delicate coconut aroma for golden loaves and crisp granola.',
-  'A few drops for a quiet moment after a shower.',
-  'A pre-wash ritual, from the mid-lengths to the ends.',
-  'A quiet pause for touch and connection at the end of the day.'
-]
 const showScene=gallery($('.editorial'),uses.map((_,i)=>'velo-0'+(i+1)+'.webp'),0,uses.map(b=>b.textContent+' with Veloris One'))
+all('.editorial img').forEach(img=>img.decode().catch(()=>{}))
 let activity=0
 function choose(n){
   activity=(n+uses.length)%uses.length
   showScene(activity)
-  uses.forEach((btn,i)=>btn.setAttribute('aria-pressed',activity===i))
-  $('.caption b').textContent=uses[activity].textContent
-  $('.caption p').textContent=lines[activity]
+  uses.forEach((btn,i)=>{
+    btn.setAttribute('aria-expanded',activity===i)
+    btn.nextElementSibling.setAttribute('aria-hidden',activity!==i)
+  })
   $('.arrows span').textContent='0'+(activity+1)+' / 05'
 }
-uses.forEach((btn,i)=>btn.onclick=()=>choose(i))
+uses.forEach((btn,i)=>{
+  btn.onclick=()=>choose(i)
+  // Layout changes can trigger pointerenter under a stationary mouse.
+  btn.onpointermove=e=>{
+    if(e.pointerType==='mouse' && i!==activity)choose(i)
+  }
+})
 all('.arrows button').forEach((btn,i)=>btn.onclick=()=>choose(activity+(i?1:-1)))
 let startX
 $('.editorial').onpointerdown=e=>{startX=e.clientX}
