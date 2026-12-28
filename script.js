@@ -26,6 +26,18 @@ document.addEventListener('keydown', e => {
 })
 small.onchange = () => toggle(false)
 
+// Reveal editorial content once, keeping it readable without animation support.
+if (!reduce.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('arrived')
+      reveal.unobserve(entry.target)
+    }
+  })
+  all('#about [data-reveal]').forEach(element=>reveal.observe(element))
+}
+
 // Pointer and native scrolling share one frame budget.
 let last = scrollY, targetX=0, targetY=0, x=0, y=0, frame=0
 const seen = new Set(sections)
