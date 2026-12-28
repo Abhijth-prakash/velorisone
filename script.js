@@ -6,11 +6,6 @@ const compact = matchMedia('(max-width:768px)')
 const header = $('header'), menu = $('#menu')
 const chapters = all('article')
 const sections = all('main section, footer')
-const teamsLink = $('#teams-link')
-if ($('#teams')) {
-  teamsLink.href = '#teams'
-  teamsLink.removeAttribute('aria-disabled')
-}
 const links = all('#nav a[href], .nav-cta')
 const layers = all('.layer')
 const clamp = x => Math.max(0, Math.min(1, x))
