@@ -53,7 +53,7 @@ const observer = new IntersectionObserver(entries=>{
 },{rootMargin:'120px'})
 sections.forEach(s=>observer.observe(s))
 function request(){if(!frame)frame=requestAnimationFrame(render)}
-const home=$('#home'), story=$('#story'), dusk=$('.dusk')
+const home=$('#home'), story=$('#story')
 home.onpointermove = e => {
   if(e.pointerType!=='mouse' || innerWidth<1001 || reduce.matches) return
   targetX=(e.clientX/innerWidth-.5)*14
@@ -111,7 +111,6 @@ function render(){
       chapter.style.setProperty('--veil',still?'0%':(1-progress)*18+'%')
     })
   }
-  if(!still&&seen.has($('footer')))dusk.style.setProperty('--set',(1-clamp(bounds.at(-1).top/height))*13+'%')
   if(Math.abs(targetX-x)+Math.abs(targetY-y)>.15)request()
 }
 addEventListener('scroll',request,{passive:true})
@@ -129,7 +128,7 @@ function gallery(container,urls,initial,labels,onSelect) {
     img.setAttribute('aria-hidden',i!==initial)
     return img
   })
-  // Warm up the four packshots, leaving lifestyle photos on their existing path.
+  // Warm up the four packshots.
   if(onSelect)images.forEach(img=>img.decode().catch(()=>{}))
   return async next=>{
     desired=next
@@ -211,29 +210,142 @@ $('.stage').onclick=()=>{
 }
 dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
 
-const uses=all('.activities button')
-const showScene=gallery($('.editorial'),uses.map((_,i)=>'velo-0'+(i+1)+'.webp'),0,uses.map(b=>b.textContent+' with Veloris One'))
-all('.editorial img').forEach(img=>img.decode().catch(()=>{}))
-let activity=0
-function choose(n){
-  activity=(n+uses.length)%uses.length
-  showScene(activity)
-  uses.forEach((btn,i)=>{
-    btn.setAttribute('aria-expanded',activity===i)
-    btn.nextElementSibling.setAttribute('aria-hidden',activity!==i)
+// Header film: plays only while on screen, and stays paused once the visitor pauses it.
+{
+  const film=document.querySelector('.hero-film video'), toggle=document.querySelector('.film-toggle')
+  const filmMode=matchMedia(film.querySelector('source').media)
+  let held=false, visible=false
+  // Video sources are not automatically reselected on viewport changes.
+  filmMode.addEventListener('change',()=>{
+    film.autoplay=visible&&!held&&filmMode.matches
+    film.load()
   })
-  $('.arrows span').textContent='0'+(activity+1)+' / 05'
-}
-uses.forEach((btn,i)=>{
-  btn.onclick=()=>choose(i)
-  // Layout changes can trigger pointerenter under a stationary mouse.
-  btn.onpointermove=e=>{
-    if(e.pointerType==='mouse' && i!==activity)choose(i)
+  const sync=()=>{
+    toggle.classList.toggle('paused',film.paused)
+    toggle.setAttribute('aria-label',film.paused?'Play background film':'Pause background film')
   }
-})
-all('.arrows button').forEach((btn,i)=>btn.onclick=()=>choose(activity+(i?1:-1)))
-let startX
-$('.editorial').onpointerdown=e=>{startX=e.clientX}
-$('.editorial').onpointerup=e=>{
-  if(Math.abs(e.clientX-startX)>44)choose(activity+(startX>e.clientX?1:-1))
+  film.addEventListener('play',sync)
+  film.addEventListener('pause',sync)
+  toggle.onclick=()=>{
+    held=!film.paused
+    held?film.pause():film.play().catch(()=>{})
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting
+    if(visible&&filmMode.matches&&!held)film.play().catch(()=>{})
+    else film.pause()
+  }).observe(film)
+  sync()
+}
+
+// Menu highlight: follows the pointer or keyboard focus, rests on the current section.
+{
+  const nav=document.querySelector('#nav'), items=[...nav.querySelectorAll('a:not(.mobile-contact)')]
+  const pill=document.createElement('span')
+  pill.className='nav-pill'
+  pill.setAttribute('aria-hidden','true')
+  nav.prepend(pill)
+  let over=null
+  const place=()=>{
+    const target=over||items.find(a=>a.hasAttribute('aria-current'))
+    items.forEach(a=>a.classList.toggle('on',a===target))
+    nav.classList.toggle('hovering',!!over)
+    pill.style.opacity=target?1:0
+    if(!target)return
+    pill.style.setProperty('--at',target.offsetLeft+'px')
+    pill.style.setProperty('--w',target.offsetWidth+'px')
+  }
+  const settle=()=>{
+    nav.classList.add('settling')
+    place()
+    pill.offsetWidth
+    nav.classList.remove('settling')
+  }
+  items.forEach(a=>{
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=a;place()}})
+    a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){over=a;place()}})
+    a.addEventListener('blur',()=>{over=null;place()})
+  })
+  nav.addEventListener('pointerleave',()=>{over=null;place()})
+  new MutationObserver(place).observe(nav,{subtree:true,attributeFilter:['aria-current']})
+  new ResizeObserver(settle).observe(nav)
+  nav.classList.add('glide')
+  settle()
+}
+
+// Everyday uses: photos sweep round the bottle with scroll, then rest in their places.
+{
+  const track=$('.uses-track'), scene=$('.uses-scene'), photo=$('.uses-photo'), ring=$('.uses-ring')
+  const items=all('.uses-orbit li'), circles=all('.uses-ring circle')
+  // Order: right top, right middle, right bottom, left middle, left bottom.
+  const ANGLES=[-50,0,50,180,130]
+  const rad=d=>d*Math.PI/180
+  const ease=t=>1-Math.pow(1-t,3)
+  let slots=[], cx=0, cy=0, now=null, queued=0
+  const measure=()=>{
+    const w=scene.clientWidth, h=scene.clientHeight
+    const pad=parseFloat(getComputedStyle($('.uses-title')).left)
+    const tall=w<=740||w/h<=.9
+    cx=w/2
+    // The middle of the bottle is 48% of the way down the photograph.
+    cy=photo.offsetTop+photo.clientHeight*.477
+    let size
+    if(tall){
+      size=Math.min(w*.2,h*.105)
+      const text=Math.min(w*.29,230), x=w/2-pad*.6-text/2
+      const top=$('.uses-title').offsetTop+$('.uses-title').offsetHeight+size*.5+h*.03
+      items.forEach(li=>{li.style.setProperty('--s',size+'px');li.style.setProperty('--tw',text+'px')})
+      const foot=h-size*.22-Math.max(...items.map(li=>li.lastElementChild.offsetHeight))-12, at=f=>top+(foot-top)*f
+      cy=at(.5)
+      slots=[[x,at(0)],[x,at(.5)],[x,at(1)],[-x,at(.22)],[-x,at(.76)]].map(([dx,y])=>({x:dx,y:y-cy,text}))
+    }else{
+      const bar=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||90
+      const radius=Math.min(w*.24,(cy-bar)*.92)
+      size=radius*.4
+      slots=ANGLES.map(a=>{
+        const x=Math.cos(rad(a))*radius, y=Math.sin(rad(a))*radius
+        return {x,y,text:Math.min(cx-pad-Math.abs(x)-size*.12,w*.215)}
+      })
+      const bottle=Math.max(w/1672,photo.clientHeight/941)*286
+      $('.uses-ring .gap').setAttribute('x',cx-bottle/2)
+      $('.uses-ring .gap').setAttribute('width',bottle)
+      circles.forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',radius)})
+    }
+    items.forEach((li,i)=>{
+      li.style.setProperty('--s',size+'px')
+      li.style.setProperty('--tw',slots[i].text+'px')
+      li.classList.toggle('left',slots[i].x<0)
+    })
+  }
+  const target=()=>{
+    const room=track.offsetHeight-scene.offsetHeight, lead=scene.offsetHeight*.45
+    return reduce.matches||room<40?1:clamp((lead-track.getBoundingClientRect().top)/(room+lead))
+  }
+  const paint=p=>{
+    ring.style.setProperty('--draw',1-clamp(p/.72))
+    ring.style.setProperty('--seen',clamp((p-.6)/.12))
+    items.forEach((li,i)=>{
+      const t=clamp((p-.04-i*.13)/.25), k=ease(t), s=slots[i]
+      // Every photo starts below the bottle and travels round its own side.
+      const end=Math.atan2(s.y,s.x), goal=s.x<0&&end<0?end+Math.PI*2:end
+      const angle=Math.PI/2+(goal-Math.PI/2)*k, reach=Math.hypot(s.x,s.y)*(.8+.2*k)
+      li.style.transform=`translate(${cx+Math.cos(angle)*reach}px,${cy+Math.sin(angle)*reach}px) scale(${.45+.55*k})`
+      li.style.opacity=clamp(t*5)
+      li.style.setProperty('--text',clamp((t-.68)/.32))
+    })
+  }
+  // A short glide smooths out mouse-wheel steps.
+  const step=()=>{
+    queued=0
+    const goal=target()
+    now=now===null||reduce.matches?goal:now+(goal-now)*.14
+    if(Math.abs(goal-now)<.0006)now=goal
+    paint(now)
+    if(now!==goal)ask()
+  }
+  const ask=()=>{if(!queued)queued=requestAnimationFrame(step)}
+  new ResizeObserver(()=>{measure();ask()}).observe(scene)
+  document.fonts?.ready.then(()=>{measure();ask()})
+  addEventListener('scroll',ask,{passive:true})
+  reduce.addEventListener('change',ask)
 }
