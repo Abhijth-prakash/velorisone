@@ -142,29 +142,62 @@ function gallery(container,urls,initial,labels,onSelect) {
 }
 const sizes=all('.sizes button')
 const products=sizes.map(btn=>btn.textContent)
-let selected=2
+// Draft pack positioning for client approval. Composition and storage are shared.
+const packCopy={
+  100:{title:'A first taste',description:'Try a small bottle and get to know the gentle coconut aroma, one dish at a time.',uses:'Start with a spoonful in a warm pan with fresh curry leaves.'},
+  200:{title:'For the baking shelf',description:'Keep a little coconut oil on hand for a weekend bake or a batch of granola.',uses:'Stir into granola before baking or use in homemade cakes and cookies.'},
+  250:{title:'For everyday cooking',description:'A versatile size for the kitchen, from a quick breakfast to a slow evening curry.',uses:'Sauté vegetables, temper spices or add a gentle coconut note to a curry.'},
+  500:{title:'For a busy kitchen',description:'Our largest bottle for frequent cooking, family meals and baking in larger batches.',uses:'Use for a shared pot of curry, a tray of roasted vegetables or a batch of loaves.'}
+}
+let selected=sizes.findIndex(btn=>btn.getAttribute('aria-pressed')==='true')
+let committed=selected
 const volume=$('.volume')
-const showPack=gallery($('.photos'),products.map(p=>parseInt(p)+'.jpg'),selected,products.map(p=>'Veloris One '+p),i=>{
+const enquiry=$('.enquiry')
+// Overlap the alternatives in each grid cell so the longest sets its height.
+const copyFields=all('#products [data-copy]').map(field=>products.map((size,i)=>{
+  const line=document.createElement('span')
+  const copy=packCopy[parseInt(size)]
+  line.textContent=field.dataset.copy==='pack'?size+' bottle · Product of India':copy[field.dataset.copy]
+  field.append(line)
+  return line
+}))
+function displayPack(i){
   selected=i
+  const size=products[i]
   sizes.forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))
-  volume.textContent=parseInt(products[i])
-  if(!reduce.matches)volume.animate([{opacity:.3},{opacity:1}],{duration:250,easing:'ease-out'})
-  $('.weight').textContent=products[i]+'   /   Net weight '+sizes[i].dataset.weight+' g'
+  copyFields.forEach(lines=>lines.forEach((line,j)=>line.setAttribute('aria-hidden',j!==i)))
+  volume.textContent=parseInt(size)
+  $('.weight').textContent=size+' / Net weight '+sizes[i].dataset.weight+' g'
+  enquiry.setAttribute('aria-label','Enquire about our oil, '+size)
+  $('.stage').setAttribute('aria-label','View full-size '+size+' bottle')
+}
+displayPack(selected)
+const showPack=gallery($('.photos'),products.map(p=>parseInt(p)+'.jpg'),selected,products.map(p=>'Veloris One '+p),i=>{
+  displayPack(i)
+  volume.getAnimations().forEach(animation=>animation.cancel())
+  if(!reduce.matches)volume.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
 })
+function selectPack(i){
+  committed=i
+  showPack(i)
+}
+$('.sizes').onpointerleave=e=>{
+  if(e.pointerType==='mouse')showPack(committed)
+}
 sizes.forEach((btn,i)=>{
-  btn.onclick=()=>showPack(i)
+  btn.onclick=()=>selectPack(i)
   btn.onpointerenter=e=>{
-    if(e.pointerType==='mouse' && !small.matches)showPack(i)
+    if(e.pointerType==='mouse')showPack(i)
   }
   btn.onkeydown=e=>{
     const next={ArrowLeft:(i+sizes.length-1)%sizes.length,ArrowRight:(i+1)%sizes.length,Home:0,End:sizes.length-1}[e.key]
     if(next===undefined)return
     e.preventDefault()
     sizes[next].focus({preventScroll:true})
-    showPack(next)
+    selectPack(next)
   }
 })
-$('.enquiry').onclick=()=>{
+enquiry.onclick=()=>{
   const size=products[selected]
   $('#email').firstChild.textContent='Enquire about '+size+' '
   $('#email').href='mailto:Velorisone1@gmail.com?subject='+encodeURIComponent('Veloris One — '+size+' virgin coconut oil')

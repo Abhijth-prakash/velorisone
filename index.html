@@ -48,22 +48,35 @@
 </div>
 </section>
 <section id="about" aria-labelledby="about-title">
-  <div class="about-intro">
+  <div data-reveal>
+    <div class="eyebrow">Who we are</div>
+    <h2 id="about-title">Veloris One<span>.</span></h2>
+  </div>
+  <div class="about-columns">
+    <div data-reveal>
+      <span class="eyebrow" aria-hidden="true">01</span>
+      <h3>About Us.</h3>
+      <p>Founded in 2026, Veloris One is built on a simple belief: bringing the goodness of nature and quality products into everyday life. Inspired by nature, we aim to develop thoughtful products that meet the evolving needs of modern households.</p>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow" aria-hidden="true">02</span>
+      <h3>Our Vision</h3>
+      <p>To become a trusted and recognised brand across food and personal care, growing with our customers and becoming a preferred choice in everyday life.</p>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow" aria-hidden="true">03</span>
+      <h3>Our Mission</h3>
+      <p>To draw inspiration from nature, uphold quality and honesty, and develop thoughtful products that bring value to everyday life.</p>
+    </div>
+  </div>
+  <details class="about-more">
+    <summary>More about Veloris One</summary>
     <div>
-      <div class="eyebrow">Veloris One</div>
-      <h2 id="about-title" data-reveal>About Us<span>.</span></h2>
-      <p data-reveal>Founded in 2026, Veloris One is built on a simple belief: bringing the goodness of nature and quality products into everyday life. Inspired by nature, we aim to develop thoughtful products that meet the evolving needs of modern households.</p>
+      <p>At Veloris One, we place great importance on product quality, careful product development, attractive packaging and transparent communication. Customer trust and satisfaction remain at the heart of everything we do.</p>
+      <p>Our journey begins with Virgin Coconut Oil. We are working towards expanding our product range with Coconut Milk, Coconut Powder and other coconut-based food products, bringing more natural choices to everyday kitchens.</p>
+      <p>Beyond food, we aim to explore the possibilities of coconut and other natural ingredients through a wider range of products, including hair care, skin care and beauty essentials, expanding into new areas of personal care.</p>
     </div>
-    <div class="about-copy">
-      <p data-reveal>At Veloris One, we place great importance on product quality, careful product development, attractive packaging and transparent communication. Customer trust and satisfaction remain at the heart of everything we do.</p>
-      <p data-reveal>Our journey begins with Virgin Coconut Oil. We are working towards expanding our product range with Coconut Milk, Coconut Powder and other coconut-based food products, bringing more natural choices to everyday kitchens.</p>
-      <p data-reveal>Beyond food, we aim to explore the possibilities of coconut and other natural ingredients through a wider range of products, including hair care, skin care and beauty essentials, expanding into new areas of personal care.</p>
-    </div>
-  </div>
-  <div class="about-purpose">
-    <div data-reveal><h3>OUR VISION</h3><p>To become a trusted and recognised brand across food and personal care, growing with our customers and becoming a preferred choice in everyday life.</p></div>
-    <div data-reveal><h3>OUR MISSION</h3><p>To draw inspiration from nature, uphold quality and honesty, and develop thoughtful products that bring value to everyday life.</p></div>
-  </div>
+  </details>
   <h3 class="eyebrow" id="values-title">Core values</h3>
   <dl class="about-values" aria-labelledby="values-title">
     <div data-reveal><dt>Purity</dt><dd>Natural simplicity</dd></div>
@@ -88,24 +101,17 @@
 <button data-weight="228" aria-pressed="true"><img src="assets/250.jpg" alt="">250 ml</button>
 <button data-weight="455" aria-pressed="false"><img src="assets/500.jpg" alt="">500 ml</button>
 </div>
-<p class="weight" aria-live="polite">250 ml &nbsp; / &nbsp; Net weight 228 g</p>
-<a class="cta enquiry" href="#contact">Enquire about our oil <svg><use href="#arrow"/></svg></a>
-<div class="oil-info">
-  <details>
-    <summary>Product details</summary>
-    <p>100% virgin coconut oil, cold-pressed from fresh coconut milk, with a gentle coconut aroma.</p>
-    <p>Product of India.</p>
-    <p>Available in 100 ml, 200 ml, 250 ml and 500 ml.</p>
-  </details>
-  <details>
-    <summary>Everyday uses</summary>
-    <p>Suitable for everyday cooking, baking, hair care and skin care.</p>
-  </details>
-  <details>
-    <summary>Storage &amp; care</summary>
-    <p>Keep in a cool, dry place away from light. No refrigeration needed after opening.</p>
-  </details>
+<p class="weight" aria-live="polite" aria-atomic="true">250 ml / Net weight 228 g</p>
+<div class="pack-copy">
+  <h3 data-copy="title"></h3>
+  <p data-copy="description"></p>
 </div>
+<a class="cta enquiry" href="#contact">Enquire about our oil <svg><use href="#arrow"/></svg></a>
+<dl class="oil-info">
+  <div><dt>Product details</dt><dd><span data-copy="pack"></span>100% virgin coconut oil, cold-pressed from fresh coconut milk, with a gentle coconut aroma.</dd></div>
+  <div><dt>Everyday uses</dt><dd data-copy="uses"></dd></div>
+  <div><dt>Storage &amp; care</dt><dd>Keep in a cool, dry place away from light. No refrigeration needed after opening.</dd></div>
+</dl>
 </div>
 </div>
 <dialog aria-label="Product photograph"><button aria-label="Close photograph">×</button><img src="assets/250.jpg" alt="Veloris One 250 ml"></dialog>
