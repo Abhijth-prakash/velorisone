@@ -1,5 +1,11 @@
 const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
+all('[data-whatsapp]').forEach(link=>{
+  link.href=whatsappLinks[link.dataset.whatsapp]
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+})
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const small = matchMedia('(max-width:740px)')
 const compact = matchMedia('(max-width:768px)')
@@ -197,11 +203,6 @@ sizes.forEach((btn,i)=>{
     selectPack(next)
   }
 })
-enquiry.onclick=()=>{
-  const size=products[selected]
-  $('#email').firstChild.textContent='Enquire about '+size+' '
-  $('#email').href='mailto:Velorisone1@gmail.com?subject='+encodeURIComponent('Veloris One — '+size+' virgin coconut oil')
-}
 const dialog=$('dialog')
 $('.stage').onclick=()=>{
   $('dialog img').src='assets/'+parseInt(products[selected])+'.jpg'
