@@ -7,7 +7,7 @@
 <meta name="description" content="Follow Veloris One virgin coconut oil from fresh coconut milk to the finished bottle. Explore four sizes and five everyday rituals.">
 <title>Veloris One — From Coconut to Drop</title>
 <link rel="icon" href="assets/logo-black.jpg">
-<link rel="preload" as="font" href="assets/Bricolage.ttf" type="font/ttf" crossorigin>
+<link rel="preload" as="font" href="assets/text-medium.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="constants.js" defer></script>
 <script src="script.js" defer></script>
@@ -26,32 +26,34 @@
 </header>
 <main>
 <section id="home" aria-labelledby="title">
+<div class="hero-film" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="assets/hero-film.mp4" type="video/mp4" media="(min-width:741px) and (min-aspect-ratio:9/10) and (prefers-reduced-motion:no-preference)"></video></div>
+<button class="film-toggle" type="button" aria-label="Pause background film"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
 <div class="campaign">
 <div class="hero-copy">
 <span class="hero-rule" aria-hidden="true"></span>
 <h1 id="title">
 <span class="hero-line-regular">Pure Coconut Oil</span>
-<span class="hero-line-bold">Pure by Nature<span class="hero-dot" aria-hidden="true">.</span></span>
+<span class="hero-line-bold"><em>Pure by Nature</em><span class="hero-dot" aria-hidden="true">.</span></span>
 </h1>
-<p class="hero-desc">Virgin coconut oil, cold-pressed from fresh coconut milk.</p>
+<p class="hero-desc">Virgin coconut oil, <span class="keep">cold-pressed</span> from fresh coconut milk.</p>
 <a class="cta" href="#products">Explore Our Oil <svg><use href="#arrow"/></svg></a>
 </div>
 <div class="hero-stage">
 <div class="hero-glow" aria-hidden="true"></div>
 <div class="hero-floor-shadow" aria-hidden="true"></div>
-<div class="hero-palm-back layer" data-z=".18" aria-hidden="true"><img src="assets/palm.webp" alt=""></div>
-<div class="hero-palm-low layer" data-z=".24" aria-hidden="true"><img src="assets/palm.webp" alt=""></div>
-<div class="hero-coconut-back layer" data-z=".28" aria-hidden="true"><img src="assets/shell.webp" alt=""></div>
-<div class="hero-milk layer" data-z=".38" aria-hidden="true"><img src="assets/milk.webp" alt=""></div>
-<div class="hero-bottle layer" data-z=".55"><img class="cutout" src="assets/250.jpg" alt="Veloris One 250 ml virgin coconut oil bottle"></div>
-<div class="hero-coconut-front layer" data-z=".78" aria-hidden="true"><img src="assets/half.webp" alt=""></div>
+<div class="hero-palm-back layer" data-z=".18" aria-hidden="true"><img loading="lazy" src="assets/palm.webp" alt=""></div>
+<div class="hero-palm-low layer" data-z=".24" aria-hidden="true"><img loading="lazy" src="assets/palm.webp" alt=""></div>
+<div class="hero-coconut-back layer" data-z=".28" aria-hidden="true"><img loading="lazy" src="assets/shell.webp" alt=""></div>
+<div class="hero-milk layer" data-z=".38" aria-hidden="true"><img loading="lazy" src="assets/milk.webp" alt=""></div>
+<div class="hero-bottle layer" data-z=".55"><img loading="lazy" class="cutout" src="assets/250.jpg" alt="Veloris One 250 ml virgin coconut oil bottle"></div>
+<div class="hero-coconut-front layer" data-z=".78" aria-hidden="true"><img loading="lazy" src="assets/half.webp" alt=""></div>
 </div>
 </div>
 </section>
 <section id="about" aria-labelledby="about-title">
   <div data-reveal>
     <div class="eyebrow">Who we are</div>
-    <h2 id="about-title">Veloris One<span>.</span></h2>
+    <h2 id="about-title">Veloris <em>One</em><span>.</span></h2>
   </div>
   <div class="about-columns">
     <div data-reveal>
@@ -96,7 +98,7 @@
 </section>
 <section id="products" aria-labelledby="collection">
 <div class="gallery">
-<div class="description"><div class="eyebrow">The collection</div><h2 id="collection">Virgin <br>coconut oil.</h2>
+<div class="description"><div class="eyebrow">The collection</div><h2 id="collection">Virgin <br><em>coconut oil.</em></h2>
 </div>
 <button class="stage" aria-label="View full-size bottle" aria-haspopup="dialog">
 <span class="volume" aria-hidden="true">250</span><span class="unit">ml</span>
@@ -136,34 +138,35 @@
 </div>
 </div>
 <div class="chapters">
-<article><div><div class="eyebrow">From coconut to drop</div><h2>Fresh from<br>the palm.</h2><p>Our story begins with a fresh coconut. We grate the white flesh inside its rough shell.</p></div><img src="assets/grove.webp" alt="Sunlight through fresh coconuts on a palm"></article>
-<article><div><div class="eyebrow">From coconut to drop</div><h2>Drawing out<br>the milk.</h2><p>We press the grated flesh to release the rich, white coconut milk.</p></div><img src="assets/milk-press.webp" alt="Fresh coconut milk pouring through cloth"></article>
-<article><div><div class="eyebrow">From coconut to drop</div><h2>Cold<br>pressed.</h2><p>We cold-press the oil from the milk. Each drop carries a delicate coconut aroma.</p></div><img src="assets/drop.webp" alt="A clear drop above rippling oil"></article>
-<article><div><div class="eyebrow">From coconut to drop</div><h2>Into the<br>bottle.</h2><p>One ingredient, four sizes. The same virgin coconut oil in every pour.</p></div><img class="bottle-portrait" src="assets/into-the-bottle.png" width="1774" height="887" loading="lazy" alt="Veloris One 250 ml virgin coconut oil beside a freshly cut coconut half"></article>
+<article><div><div class="eyebrow">From coconut to drop</div><h2>Fresh from<br><em>the palm.</em></h2><p>Our story begins with a fresh coconut. We grate the white flesh inside its rough shell.</p></div><img src="assets/grove.webp" alt="Sunlight through fresh coconuts on a palm"></article>
+<article><div><div class="eyebrow">From coconut to drop</div><h2>Drawing out<br><em>the milk.</em></h2><p>We press the grated flesh to release the rich, white coconut milk.</p></div><img src="assets/milk-press.webp" alt="Fresh coconut milk pouring through cloth"></article>
+<article><div><div class="eyebrow">From coconut to drop</div><h2>Cold<br><em>pressed.</em></h2><p>We cold-press the oil from the milk. Each drop carries a delicate coconut aroma.</p></div><img src="assets/drop.webp" alt="A clear drop above rippling oil"></article>
+<article><div><div class="eyebrow">From coconut to drop</div><h2>Into the<br><em>bottle.</em></h2><p>One ingredient, four sizes. The same virgin coconut oil in every pour.</p></div><img class="bottle-portrait" src="assets/into-the-bottle.png" width="1774" height="887" loading="lazy" alt="Veloris One 250 ml virgin coconut oil beside a freshly cut coconut half"></article>
 </div>
 </section>
 <section id="uses" aria-labelledby="ritual">
-<div class="lifestyle">
-<div class="heading"><div class="eyebrow">Everyday rituals</div><h2 id="ritual">One oil, <br>many uses.</h2></div>
-<div class="editorial"><img class="selected" src="assets/velo-01.webp" alt="Cooking with Veloris One"></div>
-<div class="activities" role="group" aria-label="Explore uses">
-<button aria-expanded="true" aria-controls="use-1">Cooking</button>
-<div id="use-1" aria-hidden="false"><p>A warm pan, fresh curry leaves and a spoonful of coconut oil.</p></div>
-<button aria-expanded="false" aria-controls="use-2">Baking</button>
-<div id="use-2" aria-hidden="true"><p>A delicate coconut aroma for golden loaves and crisp granola.</p></div>
-<button aria-expanded="false" aria-controls="use-3">Skincare</button>
-<div id="use-3" aria-hidden="true"><p>A few drops for a quiet moment after a shower.</p></div>
-<button aria-expanded="false" aria-controls="use-4">Haircare</button>
-<div id="use-4" aria-hidden="true"><p>A pre-wash ritual, from the mid-lengths to the ends.</p></div>
-<button aria-expanded="false" aria-controls="use-5">Daily care</button>
-<div id="use-5" aria-hidden="true"><p>A quiet pause for touch and connection at the end of the day.</p></div>
+<div class="uses-track">
+<div class="uses-scene">
+<img class="uses-photo" src="assets/uses-grove.webp" width="1672" height="941" loading="lazy" alt="Veloris 1 virgin coconut oil, 500 ml, on mossy ground in a sunlit coconut grove">
+<svg class="uses-ring" aria-hidden="true"><mask id="behind" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><rect class="gap" height="100%" fill="#000"/></mask><g mask="url(#behind)"><circle pathLength="1"/><circle class="spin" pathLength="60"/></g></svg>
+<div class="uses-title">
+<div class="eyebrow">Everyday rituals</div>
+<h2 id="ritual">One oil, <br><em>many uses.</em></h2>
 </div>
-<div class="arrows"><button aria-label="Previous use"><svg><use href="#arrow"/></svg></button><span>01 / 05</span><button aria-label="Next use"><svg><use href="#arrow"/></svg></button></div>
+<ul class="uses-orbit">
+<li><img src="assets/use-cooking.webp" width="440" height="440" alt="Vegetable thoran lifted from an iron pan"><div><h3>Cooking</h3><p>Vegetable thoran, curries and crisp dosa</p></div></li>
+<li><img src="assets/use-baking.webp" width="440" height="440" alt="A sliced coconut loaf with cookies"><div><h3>Baking</h3><p>Coconut loaf, cookies and granola</p></div></li>
+<li><img src="assets/use-skincare.webp" width="440" height="440" alt="Oil smoothed over a forearm"><div><h3>Skincare</h3><p>A soft body oil after a warm shower</p></div></li>
+<li><img src="assets/use-haircare.webp" width="440" height="440" alt="Oil worked through long dark hair"><div><h3>Haircare</h3><p>Pre-wash oiling for long, dry ends</p></div></li>
+<li><img src="assets/use-daily-care.webp" width="440" height="440" alt="A mother massaging her baby’s foot"><div><h3>Daily care</h3><p>A gentle foot massage before bed</p></div></li>
+</ul>
 </div>
+</div>
+<p class="uses-note">Using it on skin for the first time? Try a small patch first.</p>
 </section>
 <section id="teams" aria-labelledby="team-title">
   <div class="eyebrow">THE PEOPLE BEHIND VELORIS</div>
-  <h2 id="team-title">Meet our team.</h2>
+  <h2 id="team-title">Meet our <em>team.</em></h2>
   <ul class="people">
     <li>
       <div class="portrait" aria-hidden="true"></div>
@@ -190,8 +193,8 @@
 </main>
 
 <footer id="contact">
-<div class="horizon"><div class="dusk"></div><img class="coast" src="assets/coconut-still-life.png" alt="Fresh coconut halves and ribbons of coconut flesh beside a glass bowl of coconut oil" loading="lazy">
-<div class="closing"><div class="eyebrow">Contact Veloris One</div><h2>Pure by<br>nature.</h2>
+<div class="horizon"><img class="coast" src="assets/closing-backwater.webp" width="1672" height="941" alt="Veloris 1 virgin coconut oil beside a fresh coconut on a wet stone, with a houseboat on the Kerala backwaters behind" loading="lazy">
+<div class="closing"><div class="eyebrow">Contact Veloris One</div><h2>Pure by<br><em>nature.</em></h2>
 <a class="cta" id="email" data-whatsapp="contact" href="mailto:Velorisone1@gmail.com">Get in touch <svg><use href="#arrow"/></svg></a></div></div>
 <div class="foot">
 <a href="#home" aria-label="Veloris One"><img src="assets/logo-black.jpg" alt="Veloris 1"></a>

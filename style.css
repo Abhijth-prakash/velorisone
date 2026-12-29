@@ -529,3 +529,139 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   .pack-copy p{margin:auto}
   #products .volume,#products .unit{color:var(--lime)}
 }
+
+/* Desktop header film. Phones and portrait tablets keep the still composition. */
+.hero-film,.film-toggle{display:none}
+@media(min-width:741px) and (min-aspect-ratio:9/10){
+  #home,#home .campaign h1,#home .hero-line-regular{color:var(--white)}
+  #home{background:#14150f}
+  .hero-film{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;background:#14150f url(assets/hero-film-poster.webp) center/cover no-repeat}
+  .hero-film video{display:block;width:100%;height:100%;object-fit:cover}
+  /* Shade the copy side and the top edge so the headline and menu stay readable on every shot. */
+  #home:before{background:
+    linear-gradient(90deg,rgba(12,13,8,.8) 0%,rgba(12,13,8,.68) 34%,rgba(12,13,8,.24) 56%,rgba(12,13,8,0) 76%),
+    linear-gradient(180deg,rgba(12,13,8,.34) 0%,rgba(12,13,8,0) 24%,rgba(12,13,8,0) 74%,rgba(12,13,8,.36) 100%)}
+  #home:after{display:none}
+  .hero-stage{display:none}
+  .campaign{max-height:none}
+  #home .hero-desc{color:rgba(255,255,255,.88)}
+  .campaign .cta{background:var(--white);color:var(--ink)}
+  .campaign .cta svg{color:var(--ink)}
+  .film-toggle{position:absolute;z-index:3;right:var(--pad);bottom:clamp(22px,2.6vw,40px);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(12,13,8,.4);color:#fff;transition:background-color .25s ease,color .25s ease}
+  .film-toggle:hover{background:#fff;color:#171717}
+  .film-toggle svg{width:18px;height:18px;fill:currentColor}
+  .film-toggle .play,.film-toggle.paused .pause{display:none}
+  .film-toggle.paused .play{display:block}
+  #home :focus-visible{outline-color:#fff}
+}
+@media(prefers-reduced-motion:reduce){.hero-film video,.film-toggle{display:none!important}}
+/* Below the first screen the menu sits on a light bar, so headings no longer run behind it. */
+@media(min-width:769px){
+  header{padding-bottom:14px}
+  header:before{content:"";position:absolute;inset:0;z-index:-1;background:#f5f5f2;border-bottom:1px solid rgba(23,23,23,.08);opacity:0;transition:opacity .25s ease}
+  header.scrolled:not(:has(#nav a[href="#home"][aria-current])):before{opacity:1}
+}
+
+/* ---------- Type: clean modern sans, medium headings, green highlight ----------
+   text-regular / text-medium are Inter Tight (free). Neue Montreal Regular and
+   Medium can replace them later under the same file names. */
+@font-face{font-family:"Veloris Text";font-weight:400;font-display:swap;src:url(assets/text-regular.woff2) format("woff2")}
+@font-face{font-family:"Veloris Text";font-weight:500;font-display:swap;src:url(assets/text-medium.woff2) format("woff2")}
+:root{--display:"Veloris Text",Manrope,Arial,sans-serif;--text:var(--display);--leaf:linear-gradient(90deg,#2f7a3a 0%,#4f8a1c 60%,#6b9414 100%)}
+body{font-family:var(--text);font-weight:400;font-synthesis:none}
+h1,h2,h3,#about-title,.about-columns h3,.about-values dt,.pack-copy h3,.activities button,.volume,.unit,.people h3{font-family:var(--display);font-weight:500;letter-spacing:-.03em}
+h1,h2{line-height:.98}
+.about-columns h3,.about-values dt,.pack-copy h3,.activities button,.people h3{letter-spacing:-.022em}
+h1 em,h2 em{font-style:normal;padding-bottom:.12em;background:var(--leaf);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.closing h2 em{background:none;color:inherit}
+.hero-desc,nav,#nav,#nav a,.foot,footer nav{font-weight:400}
+.cta,.campaign .cta,.nav-cta,#menu,.sizes button,.about-more summary,.oil-info dt,.oil-info [data-copy=pack],.arrows{font-weight:500}
+.eyebrow,.cue,.activities button:before{font-family:var(--text);font-weight:500}
+.brand{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.02em}
+.hero-copy{max-width:40rem}
+.campaign h1{font-size:clamp(2.7rem,5.7vw,6.4rem);line-height:.98;letter-spacing:-.032em}
+.hero-line-regular,.hero-line-bold{font-weight:500;letter-spacing:inherit;white-space:nowrap}
+.hero-line-bold{margin-top:0}
+.hero-line-bold .hero-dot{color:#6b9414}
+.hero-desc{font-size:clamp(17px,1.4vw,23px);line-height:1.4}
+.keep{white-space:nowrap}
+article .eyebrow,.closing .eyebrow,#teams .eyebrow{margin-bottom:2.2em}
+@media(min-width:741px) and (min-aspect-ratio:9/10){
+  #home{--leaf:linear-gradient(90deg,#a5f5a0 0%,#b4ec66 55%,#dbe95a 100%)}
+  #home .hero-line-bold .hero-dot{color:#dfe95a}
+}
+@media(max-width:740px){
+  .campaign h1{font-size:clamp(36px,11.6vw,58px);line-height:1}
+  .hero-desc{font-size:clamp(16px,4.2vw,18px)}
+  .brand{font-size:clamp(16px,4.7vw,18px)}
+  article .eyebrow,.closing .eyebrow{margin-bottom:1.7em}
+  .description h2,.heading h2{letter-spacing:-.03em}
+  .volume{font-size:19vw}
+}
+@media(max-width:740px) and (max-height:700px){.campaign h1{font-size:clamp(32px,5.8svh,40px)}}
+
+/* Menu hover: one highlight glides to the hovered item, then returns to the current section. */
+@media(min-width:741px){
+  #nav.glide{position:relative;isolation:isolate}
+  #nav.glide a,#nav.glide a[aria-current],#nav.glide a:hover:not([aria-current]){background:none;color:rgba(255,255,255,.78)}
+  #nav.glide a.on,#nav.glide a.on:hover:not(#_){color:#0c0d08}
+  .nav-pill{position:absolute;z-index:-1;left:0;top:50%;height:36px;width:var(--w,0);border-radius:999px;background:#fff;transform:translate(var(--at,0),-50%);transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),background-color .25s ease}
+  #nav.hovering .nav-pill{background:linear-gradient(90deg,#a5f5a0,#dbe95a)}
+  #nav.settling .nav-pill{transition:none}
+}
+@media(min-width:741px) and (max-width:1000px){.nav-pill{height:34px}}
+@media(max-width:740px){.nav-pill{display:none}}
+@media(max-width:740px) and (hover:hover){#nav a:not([aria-current]):hover{background:linear-gradient(90deg,#a5f5a0,#dbe95a);color:#0c0d08}}
+
+/* Everyday uses: the bottle stays centred while five round photos circle into place around it. */
+#uses{padding:0;background:var(--white)}
+.uses-track{position:relative;height:300vh;height:300svh}
+.uses-scene{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#2b3a1c;color:#fff;--leaf:linear-gradient(90deg,#b4f7a6 0%,#c3f070 55%,#e6ee62 100%)}
+.uses-photo{position:absolute;left:0;top:calc(var(--bar)*.72);z-index:-2;width:100%;height:calc(100% - var(--bar)*.72);object-fit:cover;object-position:50% 50%}
+.uses-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(18,26,10,.68) 0%,rgba(18,26,10,.4) 30%,rgba(18,26,10,0) 52%),linear-gradient(270deg,rgba(18,26,10,.28),rgba(18,26,10,0) 34%)}
+.uses-title{position:absolute;z-index:2;left:var(--pad);top:calc(var(--bar) + clamp(18px,3.6vh,48px))}
+.uses-title .eyebrow{margin-bottom:1.4em}
+.uses-title h2{font-size:clamp(38px,min(5vw,9vh),96px)}
+.uses-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.uses-ring circle{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.uses-ring .spin{stroke:#dcea62;stroke-width:10;stroke-linecap:round;stroke-dasharray:.001 19.999;stroke-dashoffset:0;opacity:var(--seen,0);transform-box:fill-box;transform-origin:center;animation:uses-spin 26s linear infinite}
+@keyframes uses-spin{to{transform:rotate(360deg)}}
+.uses-orbit{list-style:none;margin:0;padding:0}
+.uses-orbit li{--s:120px;position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform}
+.uses-orbit img{position:absolute;z-index:1;left:calc(var(--s)*-.5);top:calc(var(--s)*-.5);width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 14px 34px rgba(23,35,18,.3)}
+.uses-orbit div{position:absolute;top:0;left:calc(var(--s)*.12);width:var(--tw,260px);padding:clamp(11px,1vw,18px) clamp(14px,1.3vw,24px) clamp(12px,1vw,18px) calc(var(--s)*.5);transform:translateY(-50%);border-radius:20px;border:1px solid rgba(255,255,255,.34);background:rgba(34,50,26,.66);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);color:#fff;opacity:var(--text,0)}
+.uses-orbit .left div{left:auto;right:calc(var(--s)*.12);padding-left:clamp(14px,1.3vw,24px);padding-right:calc(var(--s)*.5);text-align:right}
+.uses-orbit h3{font:500 clamp(18px,1.5vw,28px)/1.15 var(--display);letter-spacing:-.022em}
+.uses-orbit p{max-width:none;margin-top:.28em;font-size:clamp(14px,1.03vw,19px);line-height:1.38;color:rgba(255,255,255,.92);text-wrap:balance}
+.uses-note{max-width:none;padding:1.5em var(--pad) 0;text-align:center;font-size:clamp(13px,.95vw,17px);color:#66675f}
+/* Phones and portrait tablets: heading on top, photos stacked either side with their text below. */
+@media(max-width:740px),(max-aspect-ratio:9/10){
+  .uses-ring{display:none}
+  .uses-scene:before{z-index:-3;inset:-40px;background:linear-gradient(rgba(18,26,10,.62),rgba(18,26,10,.3)),url(assets/uses-grove.webp) 22% 0/auto 130%;filter:blur(22px)}
+  .uses-photo{top:auto;bottom:0;height:71%;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+  .uses-title{right:var(--pad);top:clamp(20px,3.8svh,60px)}
+  .uses-title .eyebrow{margin-bottom:.9em}
+  .uses-title h2{font-size:clamp(34px,min(10.4vw,5.8svh),72px)}
+  .uses-title h2 br{display:none}
+  .uses-orbit div,.uses-orbit .left div{left:calc(var(--tw)*-.5);right:auto;top:calc(var(--s)*.22);transform:none;padding:calc(var(--s)*.33) 8px 9px;border-radius:16px;text-align:center}
+  .uses-orbit h3{font-size:clamp(15px,2.5vw,23px)}
+  .uses-orbit p{font-size:clamp(12.5px,1.95vw,17px);line-height:1.28;margin-top:.15em}
+  .uses-orbit img{border-width:2.5px}
+}
+@media(min-width:741px) and (max-aspect-ratio:9/10){.uses-title{top:calc(var(--bar) + 22px)}.uses-photo{height:70%}}
+@media(prefers-reduced-motion:reduce){.uses-track{height:auto}}
+
+/* Closing area: full-width Kerala backwater photo, copy on the open water side. */
+.horizon{display:flex;align-items:center;min-height:clamp(520px,50vw,92vh);padding:clamp(100px,8vw,150px) var(--pad) clamp(48px,5vw,90px);background:#cfe2f8}
+.horizon .coast{filter:none;inset:0;width:100%;height:100%;border-radius:0;object-position:100% 46%;-webkit-mask-image:none;mask-image:none;z-index:-2}
+.horizon:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(247,250,252,.86) 0%,rgba(247,250,252,.62) 24%,rgba(247,250,252,0) 46%)}
+.closing h2{font-size:clamp(56px,8.4vw,176px);line-height:.94}
+.closing h2 em{background:var(--leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing .cta{margin-top:clamp(18px,2.2vw,44px)}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+  .horizon{display:block;height:auto;min-height:min(150vw,900px);padding:clamp(40px,11vw,84px) var(--pad);background:linear-gradient(#f3f7fb,#bcd8f8 46%)}
+  .horizon:before{display:none}
+  .horizon .coast{inset:auto 0 0;height:66%;object-position:84% 50%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+  .closing h2{font-size:clamp(50px,14.5vw,124px)}
+  .closing .cta{margin-top:18px}
+}
