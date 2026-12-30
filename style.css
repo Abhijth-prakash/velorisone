@@ -418,35 +418,41 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
 }
 
 /* Team portraits */
-#teams{padding:clamp(40px,5vw,96px) var(--pad) clamp(64px,8vw,156px);text-align:center}
+#teams{padding:clamp(40px,5vw,96px) var(--pad) clamp(36px,3vw,72px);text-align:center}
 #teams .eyebrow{justify-content:center;margin-bottom:1.4em}
-#team-title{font-size:clamp(36px,6.4vw,124px)}
-.people{list-style:none;padding:0;margin:clamp(32px,4vw,76px) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vw}
-.portrait{position:relative;aspect-ratio:1;isolation:isolate}
-.portrait:before,.portrait:after{content:"";position:absolute;transition:transform .5s cubic-bezier(.22,.8,.22,1)}
-.portrait:before{inset:14% 0 1%;background:var(--lime);border-radius:64% 36% 49% 51% / 53% 62% 38% 47%}
-.people li:nth-child(2) .portrait:before{border-radius:38% 62% 54% 46% / 61% 38% 62% 39%}
-.people li:nth-child(3) .portrait:before{border-radius:55% 45% 65% 35% / 38% 59% 41% 62%}
-.people li:nth-child(4) .portrait:before{border-radius:62% 38% 42% 58% / 67% 44% 56% 33%}
-.portrait:after{
-  inset:0 2% 4%;
-  background:url(assets/team-placeholders.png) var(--x,0%) var(--y,0%) / 200% auto no-repeat;
-  clip-path:ellipse(49% 58% at 50% 36%);
-  transform-origin:50% 90%;
+#team-title{font-size:clamp(40px,5.2vw,102px);text-wrap:balance}
+.team-intro{margin:1.1em auto 0;max-width:46em;text-wrap:balance}
+.people{
+  list-style:none;padding:0;max-width:1180px;margin:clamp(40px,6vw,96px) auto 0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:min(3.2vw,50px)
 }
-.people li:nth-child(even){--x:100%}
-.people li:nth-child(n+3){--y:100%}
-.people h3{font-size:clamp(16px,1.8vw,34px);margin-top:.85em;line-height:1.15}
-.people p{margin:.38em auto 0;color:var(--muted);font-size:clamp(13px,1.12vw,20px)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .people li:hover .portrait:after{transform:scale(1.035)}
-  .people li:hover .portrait:before{transform:rotate(-5deg) translateY(-1%)}
+.portrait{
+  display:block;width:100%;aspect-ratio:10/11;border-radius:clamp(16px,3vw,54px);
+  transform-origin:center bottom;transition:transform .5s cubic-bezier(.22,.8,.22,1),opacity .45s ease
 }
-@media(max-width:1024px){
-  .people{grid-template-columns:repeat(2,minmax(0,1fr));max-width:610px;gap:clamp(28px,5vw,48px) 5vw}
-  .people h3{font-size:clamp(16px,4vw,24px)}
-  .people p{font-size:clamp(13px,3vw,16px)}
-  #team-title{font-size:clamp(36px,9vw,68px)}
+.portrait img{height:100%;object-fit:cover;border-radius:inherit}
+.portrait:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.has-profile .portrait[aria-expanded=false]{opacity:.5}
+.portrait[aria-expanded=true]{transform:scale(1.1)}
+.people h3{font-size:clamp(20px,2.1vw,36px);margin-top:.75em;line-height:1.15}
+.designation{margin:.42em auto 0;font-size:clamp(14px,1.08vw,20px);color:#66675f;text-wrap:balance}
+.biographies{
+  display:grid;max-width:68ch;margin:clamp(22px,2vw,36px) auto 0;
+  font-size:clamp(16px,1.22vw,22px);line-height:1.65
+}
+.biographies p{
+  grid-area:1/1;max-width:none;text-wrap:pretty;opacity:0;visibility:hidden;
+  transform:translateY(9px);transition:opacity .45s ease,transform .5s ease,visibility 0s .5s
+}
+.biographies p[aria-hidden=false]{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+@media(max-width:680px){
+  .people{gap:3vw}
+  .people h3{font-size:clamp(14px,4.1vw,22px);text-wrap:balance}
+  .designation{font-size:clamp(12px,3.2vw,15px);line-height:1.4}
+  .biographies{text-align:left;line-height:1.55;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portrait[aria-expanded=true],.biographies p{transform:none}
 }
 
 /* About */

@@ -349,3 +349,69 @@ dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
   addEventListener('scroll',ask,{passive:true})
   reduce.addEventListener('change',ask)
 }
+
+// Leadership
+const leaders = [
+  {
+    name: 'Jahfar Kanneth', role: 'Co-Founder | Operations & Brand Leadership',
+    image: 'IMG_8203.webp', width: 1199, height: 1312,
+    bio: "Jahfar Kanneth focuses on business planning, operational management, brand guidelines, and organisational leadership at Veloris One. He oversees internal coordination, operational efficiency, quality standards, and the consistent delivery of products and services. His approach emphasises effective execution, brand integrity, and structured business management."
+  },
+  {
+    name: 'Aslam', role: 'Partner & Head of Sales',
+    image: 'IMG_8199.webp', width: 1199, height: 1312,
+    bio: "With approximately four years of professional sales experience, Aslam leads the sales function at Veloris One. He is responsible for developing sales strategies, managing the sales team, strengthening customer relationships, and establishing retail and distribution networks. His primary focus is expanding the brand’s market presence across India and driving revenue growth."
+  },
+  {
+    name: 'Ameer Suhail', role: 'Co-Founder | Innovation & Investments',
+    image: 'IMG_8198.webp', width: 1198, height: 1313,
+    bio: "Ameer Suhail focuses on exploring new business ideas, developing innovative products, and identifying strategic investment opportunities at Veloris One. His entrepreneurial approach centres on product innovation, product presentation, and business diversification, with an emphasis on identifying future opportunities and expanding the company's product portfolio."
+  },
+]
+
+const team = $('#teams')
+const biographies = team.querySelector('.biographies')
+function leadershipCard(person, index) {
+  const item = $('#leader').content.firstElementChild.cloneNode(true)
+  const button = item.querySelector('.portrait')
+  item.querySelector('h3').textContent = person.name
+  item.querySelector('.designation').textContent = person.role
+  Object.assign(item.querySelector('img'), {
+    width: person.width, height: person.height,
+    alt: person.name + ' beside the Veloris One logo',
+    src: 'assets/' + person.image
+  })
+  const bio = document.createElement('p')
+  bio.id = 'leader-bio-' + index
+  bio.textContent = person.bio
+  bio.setAttribute('aria-hidden', 'true')
+  biographies.append(bio)
+  button.setAttribute('aria-controls', bio.id)
+  button.setAttribute('aria-label', 'Biography of ' + person.name)
+  button.onpointerenter = e => {
+    if (e.pointerType === 'mouse') selectLeader(index)
+  }
+  button.onclick = e => {
+    const toggle = e.pointerType !== 'mouse' || !e.detail
+    selectLeader(toggle && button.ariaExpanded === 'true' ? -1 : index)
+  }
+  return item
+}
+const profiles = leaders.map(leadershipCard)
+team.querySelector('.people').append(...profiles)
+function selectLeader(index) {
+  team.classList.toggle('has-profile', index >= 0)
+  profiles.forEach((item, i) => {
+    item.querySelector('button').setAttribute('aria-expanded', i === index)
+    biographies.children[i].setAttribute('aria-hidden', i !== index)
+  })
+}
+team.onpointerleave = e => {
+  if (e.pointerType === 'mouse') selectLeader(-1)
+}
+team.addEventListener('keydown', e => {
+  if (e.key === 'Escape') selectLeader(-1)
+})
+team.addEventListener('focusout', e => {
+  if (!team.contains(e.relatedTarget)) selectLeader(-1)
+})
