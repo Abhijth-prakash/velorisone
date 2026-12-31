@@ -621,8 +621,8 @@ article .eyebrow,.closing .eyebrow,#teams .eyebrow{margin-bottom:2.2em}
 
 /* Everyday uses: the bottle stays centred while five round photos circle into place around it. */
 #uses{padding:0;background:var(--white)}
-.uses-track{position:relative;height:300vh;height:300svh}
-.uses-scene{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#2b3a1c;color:#fff;--leaf:linear-gradient(90deg,#b4f7a6 0%,#c3f070 55%,#e6ee62 100%)}
+.uses-track{position:relative}
+.uses-scene{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#2b3a1c;color:#fff;--leaf:linear-gradient(90deg,#b4f7a6 0%,#c3f070 55%,#e6ee62 100%)}
 .uses-photo{position:absolute;left:0;top:calc(var(--bar)*.72);z-index:-2;width:100%;height:calc(100% - var(--bar)*.72);object-fit:cover;object-position:50% 50%}
 .uses-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(18,26,10,.68) 0%,rgba(18,26,10,.4) 30%,rgba(18,26,10,0) 52%),linear-gradient(270deg,rgba(18,26,10,.28),rgba(18,26,10,0) 34%)}
 .uses-title{position:absolute;z-index:2;left:var(--pad);top:calc(var(--bar) + clamp(18px,3.6vh,48px))}
@@ -655,7 +655,7 @@ article .eyebrow,.closing .eyebrow,#teams .eyebrow{margin-bottom:2.2em}
   .uses-orbit img{border-width:2.5px}
 }
 @media(min-width:741px) and (max-aspect-ratio:9/10){.uses-title{top:calc(var(--bar) + 22px)}.uses-photo{height:70%}}
-@media(prefers-reduced-motion:reduce){.uses-track{height:auto}}
+
 
 /* Closing area: full-width Kerala backwater photo, copy on the open water side. */
 .horizon{display:flex;align-items:center;min-height:clamp(520px,50vw,92vh);padding:clamp(100px,8vw,150px) var(--pad) clamp(48px,5vw,90px);background:#cfe2f8}

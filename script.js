@@ -273,15 +273,15 @@ dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
   settle()
 }
 
-// Everyday uses: photos sweep round the bottle with scroll, then rest in their places.
+// Everyday uses: reveal all five photos from the bottle on one shared timeline.
 {
-  const track=$('.uses-track'), scene=$('.uses-scene'), photo=$('.uses-photo'), ring=$('.uses-ring')
+  const scene=$('.uses-scene'), photo=$('.uses-photo'), ring=$('.uses-ring')
   const items=all('.uses-orbit li'), circles=all('.uses-ring circle')
   // Order: right top, right middle, right bottom, left middle, left bottom.
   const ANGLES=[-50,0,50,180,130]
   const rad=d=>d*Math.PI/180
-  const ease=t=>1-Math.pow(1-t,3)
-  let slots=[], cx=0, cy=0, now=null, queued=0
+  const ease=t=>t*t*(3-2*t)
+  let slots=[], cx=0, cy=0, progress=0, frameId=0
   const measure=()=>{
     const w=scene.clientWidth, h=scene.clientHeight
     const pad=parseFloat(getComputedStyle($('.uses-title')).left)
@@ -317,37 +317,74 @@ dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
       li.classList.toggle('left',slots[i].x<0)
     })
   }
-  const target=()=>{
-    const room=track.offsetHeight-scene.offsetHeight, lead=scene.offsetHeight*.45
-    return reduce.matches||room<40?1:clamp((lead-track.getBoundingClientRect().top)/(room+lead))
-  }
   const paint=p=>{
     ring.style.setProperty('--draw',1-clamp(p/.72))
     ring.style.setProperty('--seen',clamp((p-.6)/.12))
+    const k=ease(p), opacity=ease(clamp(p*3)), text=ease(clamp((p-.6)/.4))
     items.forEach((li,i)=>{
-      const t=clamp((p-.04-i*.13)/.25), k=ease(t), s=slots[i]
-      // Every photo starts below the bottle and travels round its own side.
-      const end=Math.atan2(s.y,s.x), goal=s.x<0&&end<0?end+Math.PI*2:end
-      const angle=Math.PI/2+(goal-Math.PI/2)*k, reach=Math.hypot(s.x,s.y)*(.8+.2*k)
-      li.style.transform=`translate(${cx+Math.cos(angle)*reach}px,${cy+Math.sin(angle)*reach}px) scale(${.45+.55*k})`
-      li.style.opacity=clamp(t*5)
-      li.style.setProperty('--text',clamp((t-.68)/.32))
+      const {x,y}=slots[i]
+      // A shallow arc from the centre that lands exactly on the measured slot.
+      const arc=.55*k*(1-k)
+      li.style.transform=`translate(${cx+x*k-y*arc}px,${cy+y*k+x*arc}px) scale(${.2+.8*k})`
+      li.style.opacity=opacity
+      li.style.setProperty('--text',text)
     })
   }
-  // A short glide smooths out mouse-wheel steps.
-  const step=()=>{
-    queued=0
-    const goal=target()
-    now=now===null||reduce.matches?goal:now+(goal-now)*.14
-    if(Math.abs(goal-now)<.0006)now=goal
-    paint(now)
-    if(now!==goal)ask()
+  const layout=()=>{
+    measure()
+    paint(progress)
   }
-  const ask=()=>{if(!queued)queued=requestAnimationFrame(step)}
-  new ResizeObserver(()=>{measure();ask()}).observe(scene)
-  document.fonts?.ready.then(()=>{measure();ask()})
-  addEventListener('scroll',ask,{passive:true})
-  reduce.addEventListener('change',ask)
+  layout()
+  new ResizeObserver(layout).observe(scene)
+  document.fonts?.ready.then(layout)
+
+  if(!('IntersectionObserver' in window)){
+    progress=1
+    paint(progress)
+  }else{
+    let inside=false
+    const animate=()=>{
+      cancelAnimationFrame(frameId)
+      const from=progress, to=inside||reduce.matches?1:0
+      if(reduce.matches || from===to){
+        progress=to
+        paint(progress)
+        return
+      }
+      // Reverse from the current frame instead of restarting or queuing motion.
+      const duration=(inside?1100:420)*Math.abs(to-from)
+      const start=performance.now()
+      const step=time=>{
+        const t=clamp((time-start)/duration)
+        progress=t===1?to:from+(to-from)*t
+        paint(progress)
+        if(t<1)frameId=requestAnimationFrame(step)
+      }
+      frameId=requestAnimationFrame(step)
+    }
+    // Leave a wide buffer between entry and exit, even in short landscape views.
+    let observer, visibleFraction
+    const observe=()=>{
+      const fraction=Math.min(1,innerHeight/scene.offsetHeight)
+      if(fraction===visibleFraction)return
+      visibleFraction=fraction
+      observer?.disconnect()
+      const enter=.65*fraction, exit=.18*fraction
+      observer=new IntersectionObserver(entries=>{
+        const wasInside=inside
+        for(const entry of entries){
+          if(entry.intersectionRatio>=enter)inside=true
+          else if(entry.intersectionRatio<exit)inside=false
+        }
+        if(wasInside!==inside)animate()
+      },{threshold:[exit,enter]})
+      observer.observe(scene)
+    }
+    observe()
+    addEventListener('resize',observe)
+    reduce.addEventListener('change',animate)
+    if(reduce.matches)animate()
+  }
 }
 
 // Leadership
