@@ -392,7 +392,7 @@ const leaders = [
   },
   {
     name: 'Ameer Suhail', role: 'Co-Founder | Innovation & Investments',
-    image: 'veloris-ameer-matched-natural.webp', width: 640, height: 800,
+    image: 'veloris-ameer-waistband.png', width: 640, height: 800,
     bio: "Ameer Suhail focuses on exploring new business ideas, developing innovative products, and identifying strategic investment opportunities at Veloris One. His entrepreneurial approach centres on product innovation, product presentation, and business diversification, with an emphasis on identifying future opportunities and expanding the company's product portfolio."
   },
 ]
