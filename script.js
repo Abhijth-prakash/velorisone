@@ -354,17 +354,17 @@ dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
 const leaders = [
   {
     name: 'Jahfar Kanneth', role: 'Co-Founder | Operations & Brand Leadership',
-    image: 'IMG_8203.webp', width: 1199, height: 1312,
+    image: 'veloris-ivory-01.webp', width: 640, height: 800,
     bio: "Jahfar Kanneth focuses on business planning, operational management, brand guidelines, and organisational leadership at Veloris One. He oversees internal coordination, operational efficiency, quality standards, and the consistent delivery of products and services. His approach emphasises effective execution, brand integrity, and structured business management."
   },
   {
     name: 'Aslam', role: 'Partner & Head of Sales',
-    image: 'IMG_8199.webp', width: 1199, height: 1312,
+    image: 'veloris-ivory-02.webp', width: 640, height: 800,
     bio: "With approximately four years of professional sales experience, Aslam leads the sales function at Veloris One. He is responsible for developing sales strategies, managing the sales team, strengthening customer relationships, and establishing retail and distribution networks. His primary focus is expanding the brand’s market presence across India and driving revenue growth."
   },
   {
     name: 'Ameer Suhail', role: 'Co-Founder | Innovation & Investments',
-    image: 'IMG_8198.webp', width: 1198, height: 1313,
+    image: 'veloris-ivory-03.webp', width: 640, height: 800,
     bio: "Ameer Suhail focuses on exploring new business ideas, developing innovative products, and identifying strategic investment opportunities at Veloris One. His entrepreneurial approach centres on product innovation, product presentation, and business diversification, with an emphasis on identifying future opportunities and expanding the company's product portfolio."
   },
 ]
@@ -378,7 +378,7 @@ function leadershipCard(person, index) {
   item.querySelector('.designation').textContent = person.role
   Object.assign(item.querySelector('img'), {
     width: person.width, height: person.height,
-    alt: person.name + ' beside the Veloris One logo',
+    alt: 'Portrait of ' + person.name,
     src: 'assets/' + person.image
   })
   const bio = document.createElement('p')
