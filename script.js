@@ -61,12 +61,10 @@ home.onpointermove = e => {
   request()
 }
 home.onpointerleave=()=>{targetX=targetY=0;request()}
-const colors=[[245,245,242],[255,255,255],[245,245,242],[255,255,255]]
 function render(){
   frame=0
   const height=innerHeight, top=scrollY
   const bounds=sections.map(s=>s.getBoundingClientRect())
-  const rects=chapters.map(s=>s.getBoundingClientRect())
   const active=bounds.at(-1).bottom<=height+2?sections.length-1:bounds.findLastIndex(r=>r.top<height*.4)
   const still=reduce.matches
   header.classList.toggle('scrolled',top>16)
@@ -92,23 +90,16 @@ function render(){
     }
   }
   if(seen.has(story)){
-    // Each photograph enters smoothly with organic easing as its chapter reaches the focal line.
+    const rects=chapters.map(chapter=>chapter.getBoundingClientRect())
     const smooth = v => v * v * (3 - 2 * v)
-    const amounts=rects.map(r=>{
-      const t=(height*.5-r.top)/Math.min(height*.58,r.height*.82)
-      return still?Number(t>0):smooth(clamp(t+.5))
-    })
-    story.style.setProperty('--bottle',amounts[3])
-    let paper=colors[0]
-    amounts.slice(1).forEach((v,i)=>{paper=paper.map((n,j)=>Math.round(n+(colors[i+1][j]-n)*v))})
-    story.style.setProperty('--paper','rgb('+paper.join(',')+')')
-    story.style.setProperty('--arch',3.2+(50-3.2)*(1-amounts[1])+'%')
-    story.style.setProperty('--milk',100*(1-amounts[1])+'%')
-    story.style.setProperty('--drop',72*amounts[2]+'%')
+    const t=(height*.5-rects[1].top)/Math.min(height*.58,rects[1].height*.82)
+    const oil=still?Number(t>0):smooth(clamp(t+.5))
+    story.style.setProperty('--oil',oil)
+    story.style.setProperty('--paper',`rgb(${245+10*oil} ${245+10*oil} ${242+13*oil})`)
+    story.style.setProperty('--float',still?'0px':(oil-.5)*30+'px')
     chapters.forEach((chapter,i)=>{
       const progress=smooth(clamp((height-rects[i].top)/height))
       chapter.style.setProperty('--drift',still?'0px':(progress-.5)*-24+'px')
-      chapter.style.setProperty('--veil',still?'0%':(1-progress)*18+'%')
     })
   }
   if(Math.abs(targetX-x)+Math.abs(targetY-y)>.15)request()

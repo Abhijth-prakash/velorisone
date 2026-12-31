@@ -148,27 +148,27 @@ footer .cta svg{rotate:-45deg}
 #story{position:relative;background:var(--paper,var(--paper-base));isolation:isolate}
 #story:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 52% 48% at 74% 48%,rgba(180,212,59,.07) 0%,transparent 72%)}
 .storyArt{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:56px var(--pad) 0 0;overflow:clip;z-index:1}
-.storyArt:before{content:"";position:absolute;right:var(--pad);width:min(44vw,72svh);aspect-ratio:1;border-radius:48%;background:radial-gradient(circle at 50% 50%,rgba(23,23,23,.09) 0%,transparent 72%);filter:blur(28px);translate:0 5%;pointer-events:none;z-index:-1;transition:opacity .5s ease}
-.frame{position:relative;width:min(44vw,72svh);aspect-ratio:1;isolation:isolate;overflow:hidden;border-radius:clamp(26px,2.6vw,42px);clip-path:inset(0 round var(--arch,28px) var(--arch,28px) clamp(26px,2.6vw,42px) clamp(26px,2.6vw,42px))}
-.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame>:nth-child(2){clip-path:inset(var(--milk,100%) 0 0 round clamp(26px,2.6vw,42px))}
-.frame>:nth-child(3){clip-path:circle(var(--drop,0%) at 50% 50%)}
+.frame{position:relative;width:min(44vw,72svh);aspect-ratio:1}
+.storyScene{position:relative;aspect-ratio:1}
+.storyScene img{position:absolute;object-fit:cover;box-shadow:0 14px 32px rgba(23,23,23,.09)}
+.storyScene img:first-child{right:0;top:0;width:90%;height:96%;border-radius:46% 46% 9% 9%}
+.storyScene img:last-child{left:0;bottom:0;width:37%;aspect-ratio:1;border-radius:52% 48% 56% 44%;translate:0 var(--float,0px)}
+.storyOil img:first-child{left:0;top:4%;border-radius:9% 46% 9% 9%;object-position:46% center}
+.storyOil img:last-child{inset:0 0 auto auto;width:31%;border-radius:56% 44% 52% 48%}
+.frame .storyScene{position:absolute;inset:0;aspect-ratio:auto}
+.frame .storyOil{opacity:var(--oil,0);translate:0 calc((1 - var(--oil,0))*5%)}
+.frame .storyScene:first-child{opacity:calc(1 - var(--oil,0));translate:0 calc(var(--oil,0)*-5%)}
 .dusk{content:"";position:absolute;inset:13%;background:var(--lime);border-radius:50%;aspect-ratio:1}
-.frame .bottle-portrait{
-  opacity:var(--bottle,0);
-  object-position:50% center;
-  transform:scale(calc(1.035 - var(--bottle,0) * .035));
-}
 .chapters{margin-top:-100svh;position:relative;z-index:2;counter-reset:chapter}
 article{height:86svh;min-height:500px;display:flex;align-items:center;padding:0 var(--pad);counter-increment:chapter}
 article:first-child,article:last-child{height:94svh}
 article>div:first-child{width:42%;padding-right:2vw;translate:0 var(--drift,0)}
-article>img{display:none}
-article h2{font-size:5.9vw}
+article>.storyScene{display:none}
+#story article h2{font-size:5.35vw}
 article p,.description p{margin-top:1.4em;max-width:23em}
 article p{margin-top:1.5em;max-width:22.5em;line-height:1.68;color:rgba(23,23,23,.74);text-wrap:balance}
 article .eyebrow{margin-bottom:1.6em;color:rgba(23,23,23,.68);gap:1.1em}
-article .eyebrow:before{content:"0" counter(chapter) " / 04";width:auto;height:auto;background:none;border-right:1px solid rgba(23,23,23,.22);padding-right:1.1em}
+article .eyebrow:before{content:"0" counter(chapter) " / 02";width:auto;height:auto;background:none;border-right:1px solid rgba(23,23,23,.22);padding-right:1.1em}
 #products{padding:3vw var(--pad);overflow:clip;background:var(--paper-base)}
 .gallery,.lifestyle{display:grid;grid-template-columns:39% 61%;align-items:end}
 .description{padding-top:2vw}
@@ -302,12 +302,8 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   article p{max-width:26em;line-height:1.55;margin-top:.85em}
   article .eyebrow{margin-bottom:1.2em}
   .eyebrow{margin-bottom:1.5em}
-  article>img{display:block;position:relative;object-fit:cover;aspect-ratio:1;height:auto}
-  article>img{border-radius:24px;box-shadow:0 16px 36px rgba(23,23,23,.09),0 4px 12px rgba(23,23,23,.04)}
-  article:first-child img{border-radius:50% 50% 24px 24px}
-  article:nth-child(2) img{aspect-ratio:1.22;border-radius:24px;clip-path:inset(var(--veil,0%) 0 0 round 24px)}
-  article:nth-child(3) img{width:100%;margin-inline:0;aspect-ratio:1.22;border-radius:24px;object-position:50% 62%}
-  article>.bottle-portrait{aspect-ratio:1.4;clip-path:inset(var(--veil,0%) 0 0 round 24px)}
+  article>.storyScene{display:block}
+  #story article h2{font-size:clamp(36px,11vw,60px)}
   .gallery,.lifestyle{display:flex;flex-direction:column;align-items:stretch}
   #products,#uses{padding:clamp(34px,10vw,60px) var(--pad)}
   .description,.heading{padding:0}
