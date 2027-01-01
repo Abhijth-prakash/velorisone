@@ -144,31 +144,69 @@ footer .cta svg{rotate:-45deg}
  .campaign .cta{margin:clamp(20px,5vw,28px) auto 0;font-size:clamp(14px,3.7vw,16px)}
  .hero-stage{width:100%;max-width:min(94vw,430px,54svh)}
 }
-/* Natural chapters slide past the same light source and soft organic image frame. */
-#story{position:relative;background:var(--paper,var(--paper-base));isolation:isolate}
-#story:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 52% 48% at 74% 48%,rgba(180,212,59,.07) 0%,transparent 72%)}
-.storyArt{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:56px var(--pad) 0 0;overflow:clip;z-index:1}
-.frame{position:relative;width:min(44vw,72svh);aspect-ratio:1}
-.storyScene{position:relative;aspect-ratio:1}
-.storyScene img{position:absolute;object-fit:cover;box-shadow:0 14px 32px rgba(23,23,23,.09)}
-.storyScene img:first-child{right:0;top:0;width:90%;height:96%;border-radius:46% 46% 9% 9%}
-.storyScene img:last-child{left:0;bottom:0;width:37%;aspect-ratio:1;border-radius:52% 48% 56% 44%;translate:0 var(--float,0px)}
-.storyOil img:first-child{left:0;top:4%;border-radius:9% 46% 9% 9%;object-position:46% center}
-.storyOil img:last-child{inset:0 0 auto auto;width:31%;border-radius:56% 44% 52% 48%}
-.frame .storyScene{position:absolute;inset:0;aspect-ratio:auto}
-.frame .storyOil{opacity:var(--oil,0);translate:0 calc((1 - var(--oil,0))*5%)}
-.frame .storyScene:first-child{opacity:calc(1 - var(--oil,0));translate:0 calc(var(--oil,0)*-5%)}
+/* Our story */
+#story{
+  background:var(--paper-base);padding:clamp(64px,6vw,120px) var(--pad);
+  display:grid;grid-template-columns:46% 51%;justify-content:space-between;align-items:center;
+  --journey:420ms ease-in-out;
+}
+.storyText{display:grid}
+.storyText .eyebrow{margin-bottom:1.7em}
+.storyCopy{grid-area:2/1;opacity:0;visibility:hidden;transition:opacity var(--journey),visibility var(--journey)}
+.storyCopy[aria-hidden=false]{opacity:1;visibility:visible}
+.storyCopy h2{font-size:5.7vw}
+.storyCopy p{margin-top:1.35em;max-width:23em;line-height:1.65;color:rgba(23,23,23,.74)}
+.storyStage{
+  position:relative;aspect-ratio:1;width:100%;isolation:isolate;
+  --seam:clamp(4px,.52vw,9px);
+}
+.storyStep{
+  position:absolute;overflow:hidden;z-index:0;
+  transition:transform 460ms cubic-bezier(.22,.68,.24,1),box-shadow var(--journey);
+}
+.storyStep img{
+  height:100%;object-fit:cover;
+  transition:filter var(--journey);
+}
+.storyStep:first-child{
+  inset:0 calc(41% + var(--seam)) calc(42% + var(--seam)) 0;
+  border-radius:52% 5% 5% 5%;
+}
+.storyStep:first-child img{object-position:44% center}
+.storyStep:nth-child(2){
+  inset:0 0 calc(57% + var(--seam)) calc(59% + var(--seam));
+  border-radius:7% 24% 7% 7%;
+}
+.storyStep:nth-child(3){
+  inset:calc(58% + var(--seam)) calc(41% + var(--seam)) 0 0;
+  border-radius:5% 5% 5% 26% / 7% 7% 7% 36%;
+}
+.storyStep:nth-child(4){
+  inset:calc(43% + var(--seam)) 0 0 calc(59% + var(--seam));
+  border-radius:7% 7% 66% 7% / 5% 5% 48% 5%;
+}
+.storyStep:nth-child(4) img{object-position:46% center}
+.storyStep[aria-pressed=true]{
+  z-index:1;transform:translateY(-5px) scale(1.07);
+  box-shadow:0 12px 30px rgba(23,23,23,.14);
+}
+@media(prefers-reduced-motion:reduce){
+  .storyStep[aria-pressed=true]{transform:none}
+}
+.storyStage.has-focus .storyStep[aria-pressed=false] img{filter:blur(2px) brightness(.88)}
+.storyStep:focus-visible{outline-offset:-6px;outline-color:var(--lime)}
+@media(max-width:740px){
+  #story{grid-template-columns:100%;gap:24px;padding-block:48px}
+  .storyText .eyebrow{margin-bottom:1em}
+  .storyCopy h2{font-size:clamp(36px,11vw,56px)}
+  .storyCopy p{margin-top:1em;line-height:1.5}
+  .storyStage{max-width:480px;justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){
+  #story *{transition:none}
+}
 .dusk{content:"";position:absolute;inset:13%;background:var(--lime);border-radius:50%;aspect-ratio:1}
-.chapters{margin-top:-100svh;position:relative;z-index:2;counter-reset:chapter}
-article{height:86svh;min-height:500px;display:flex;align-items:center;padding:0 var(--pad);counter-increment:chapter}
-article:first-child,article:last-child{height:94svh}
-article>div:first-child{width:42%;padding-right:2vw;translate:0 var(--drift,0)}
-article>.storyScene{display:none}
-#story article h2{font-size:5.35vw}
-article p,.description p{margin-top:1.4em;max-width:23em}
-article p{margin-top:1.5em;max-width:22.5em;line-height:1.68;color:rgba(23,23,23,.74);text-wrap:balance}
-article .eyebrow{margin-bottom:1.6em;color:rgba(23,23,23,.68);gap:1.1em}
-article .eyebrow:before{content:"0" counter(chapter) " / 02";width:auto;height:auto;background:none;border-right:1px solid rgba(23,23,23,.22);padding-right:1.1em}
+.description p{margin-top:1.4em;max-width:23em}
 #products{padding:3vw var(--pad);overflow:clip;background:var(--paper-base)}
 .gallery,.lifestyle{display:grid;grid-template-columns:39% 61%;align-items:end}
 .description{padding-top:2vw}
@@ -251,11 +289,6 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   #nav a{height:34px;padding:0 clamp(8px,1.25vw,13px)}
   .nav-cta{height:46px;padding:0 5px 0 18px;font-size:13px;gap:8px}
   .nav-cta svg{width:36px;height:36px;padding:9px}
-  .frame{width:44vw;aspect-ratio:.82}
-  article{padding-inline:5vw}
-  article>div:first-child{width:46%}
-  article .eyebrow{font-size:10px}
-  article h2{font-size:6.3vw}
   .description p{font-size:15px}
   .description h2{font-size:5.8vw}
   .stage{aspect-ratio:1}
@@ -293,17 +326,9 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
   #nav a.mobile-contact svg{width:34px;height:34px;padding:9px;border-radius:50%;background:#fff;color:#000;rotate:-45deg}
   #nav a.mobile-contact[aria-current]{background:#fff;color:#000}
   #nav a.mobile-contact[aria-current] svg{background:#000;color:#fff}
-  .storyArt{display:none}
-  .chapters{margin:0}
-  article,article:first-child,article:last-child{height:auto;min-height:0;padding:clamp(28px,8vw,48px) var(--pad);display:grid;gap:clamp(18px,5vw,28px);overflow:clip}
-  article>div:first-child{width:100%;padding-right:0;translate:none}
-  article h2,.description h2,.heading h2{font-size:clamp(38px,11.6vw,60px)}
-  article p,.description p{margin-top:1em}
-  article p{max-width:26em;line-height:1.55;margin-top:.85em}
-  article .eyebrow{margin-bottom:1.2em}
+  .description h2,.heading h2{font-size:clamp(38px,11.6vw,60px)}
+  .description p{margin-top:1em}
   .eyebrow{margin-bottom:1.5em}
-  article>.storyScene{display:block}
-  #story article h2{font-size:clamp(36px,11vw,60px)}
   .gallery,.lifestyle{display:flex;flex-direction:column;align-items:stretch}
   #products,#uses{padding:clamp(34px,10vw,60px) var(--pad)}
   .description,.heading{padding:0}
@@ -341,14 +366,6 @@ footer nav{padding:1.6em 0;border-top:1px solid #17171736;justify-content:start}
 }
 @media(min-width:741px) and (max-width:1000px) and (orientation:portrait){
   .gallery{grid-template-columns:43% 57%}
-  .frame{width:50vw;aspect-ratio:.86}
-  .storyArt{padding-right:3vw}
-  article,article:first-child,article:last-child{height:70svh}
-  article:first-child{padding-top:20svh}
-  article:last-child{padding-bottom:20svh}
-  article>div:first-child{width:44%}
-  article h2{font-size:6vw}
-  article .eyebrow{letter-spacing:.06em}
   .volume{font-size:12vw}
   .lifestyle{grid-template-columns:44% 56%}
 }
@@ -587,7 +604,7 @@ h1 em,h2 em{font-style:normal;padding-bottom:.12em;background:var(--leaf);-webki
 .hero-line-bold .hero-dot{color:#6b9414}
 .hero-desc{font-size:clamp(17px,1.4vw,23px);line-height:1.4}
 .keep{white-space:nowrap}
-article .eyebrow,.closing .eyebrow,#teams .eyebrow{margin-bottom:2.2em}
+.closing .eyebrow,#teams .eyebrow{margin-bottom:2.2em}
 @media(min-width:741px) and (min-aspect-ratio:9/10){
   #home{--leaf:linear-gradient(90deg,#a5f5a0 0%,#b4ec66 55%,#dbe95a 100%)}
   #home .hero-line-bold .hero-dot{color:#dfe95a}
@@ -596,7 +613,7 @@ article .eyebrow,.closing .eyebrow,#teams .eyebrow{margin-bottom:2.2em}
   .campaign h1{font-size:clamp(36px,11.6vw,58px);line-height:1}
   .hero-desc{font-size:clamp(16px,4.2vw,18px)}
   .brand{font-size:clamp(16px,4.7vw,18px)}
-  article .eyebrow,.closing .eyebrow{margin-bottom:1.7em}
+  .closing .eyebrow{margin-bottom:1.7em}
   .description h2,.heading h2{letter-spacing:-.03em}
   .volume{font-size:19vw}
 }

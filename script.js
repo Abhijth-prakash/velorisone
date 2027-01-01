@@ -10,7 +10,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const small = matchMedia('(max-width:740px)')
 const compact = matchMedia('(max-width:768px)')
 const header = $('header'), menu = $('#menu')
-const chapters = all('article')
 const sections = all('main section, footer')
 const links = all('#nav a[href], .nav-cta')
 const layers = all('.layer')
@@ -54,6 +53,38 @@ const observer = new IntersectionObserver(entries=>{
 sections.forEach(s=>observer.observe(s))
 function request(){if(!frame)frame=requestAnimationFrame(render)}
 const home=$('#home'), story=$('#story')
+const storyStage=$('#story .storyStage')
+const storySteps=all('#story .storyStep')
+let activeStep=null
+
+function showProcess(step){
+  if(activeStep===step) return
+  activeStep=step
+  storyStage.classList.toggle('has-focus',!!step)
+  storySteps.forEach(button=>{
+    button.setAttribute('aria-pressed',button===step)
+    document.getElementById(button.getAttribute('aria-controls')).setAttribute('aria-hidden',button!==(step || storySteps[0]))
+  })
+}
+storySteps.forEach(button=>{
+  button.onpointerenter=e=>{
+    if(e.pointerType==='mouse') showProcess(button)
+  }
+  button.onclick=e=>{
+    const toggle=e.pointerType!=='mouse' || e.detail===0
+    showProcess(toggle && activeStep===button ? null : button)
+  }
+})
+storyStage.onpointerleave=e=>{
+  if(e.pointerType==='mouse') showProcess(null)
+}
+story.onkeydown=e=>{
+  if(e.key==='Escape') showProcess(null)
+}
+story.onfocusout=e=>{
+  if(e.relatedTarget && !story.contains(e.relatedTarget)) showProcess(null)
+}
+
 home.onpointermove = e => {
   if(e.pointerType!=='mouse' || innerWidth<1001 || reduce.matches) return
   targetX=(e.clientX/innerWidth-.5)*14
@@ -88,19 +119,6 @@ function render(){
       layer.style.setProperty('--x',x*z+'px')
       layer.style.setProperty('--y',(y*z+amount*(.55-z))+'px')
     }
-  }
-  if(seen.has(story)){
-    const rects=chapters.map(chapter=>chapter.getBoundingClientRect())
-    const smooth = v => v * v * (3 - 2 * v)
-    const t=(height*.5-rects[1].top)/Math.min(height*.58,rects[1].height*.82)
-    const oil=still?Number(t>0):smooth(clamp(t+.5))
-    story.style.setProperty('--oil',oil)
-    story.style.setProperty('--paper',`rgb(${245+10*oil} ${245+10*oil} ${242+13*oil})`)
-    story.style.setProperty('--float',still?'0px':(oil-.5)*30+'px')
-    chapters.forEach((chapter,i)=>{
-      const progress=smooth(clamp((height-rects[i].top)/height))
-      chapter.style.setProperty('--drift',still?'0px':(progress-.5)*-24+'px')
-    })
   }
   if(Math.abs(targetX-x)+Math.abs(targetY-y)>.15)request()
 }
@@ -416,7 +434,7 @@ function leadershipCard(person, index) {
   biographies.append(bio)
   button.setAttribute('aria-controls', bio.id)
   button.setAttribute('aria-label', 'Biography of ' + person.name)
-  button.onpointerenter = e => {
+  button.onpointermove = e => {
     if (e.pointerType === 'mouse') selectLeader(index)
   }
   button.onclick = e => {
